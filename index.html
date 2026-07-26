@@ -1,0 +1,2086 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Interaktiver Navigator mit 37 Codex-Fähigkeitsbereichen in neun Kategorien.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Codex – Fähigkeiten-Navigator</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Codex – Fähigkeiten-Navigator" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;de&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Codex – Fähigkeiten-Navigator&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 14px);
+  --red: light-dark(rgb(186 38 35), rgb(250 66 62));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: var(--border-radius-lg, 12.5px);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--font-weight-medium, 500);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed=&quot;true&quot;],
+    [aria-selected=&quot;true&quot;],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;codex-capability-dashboard&quot;&gt;
+  &lt;div class=&quot;viz-controls&quot; aria-label=&quot;Fähigkeiten auswählen&quot;&gt;
+    &lt;label class=&quot;form-label&quot; for=&quot;cap-category-select&quot;&gt;
+      Kategorie
+      &lt;select class=&quot;form-select&quot; id=&quot;cap-category-select&quot;&gt;&lt;/select&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;form-label&quot; for=&quot;cap-item-select&quot;&gt;
+      Fähigkeit
+      &lt;select class=&quot;form-select&quot; id=&quot;cap-item-select&quot;&gt;&lt;/select&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;cap-overview&quot; aria-label=&quot;Position in der Fähigkeitenübersicht&quot;&gt;
+    &lt;div class=&quot;cap-overview-labels&quot;&gt;
+      &lt;span id=&quot;cap-position&quot;&gt;Bereich 1 von 37&lt;/span&gt;
+      &lt;span class=&quot;text-muted&quot; id=&quot;cap-total&quot;&gt;37 Bereiche · 9 Kategorien&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;cap-progress-track&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;span id=&quot;cap-progress&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;section class=&quot;card&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+    &lt;div class=&quot;cap-detail-layout&quot;&gt;
+      &lt;div class=&quot;cap-orbit&quot; id=&quot;cap-orbit&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;div class=&quot;cap-orbit-ring&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;cap-orbit-marker&quot; id=&quot;cap-orbit-marker&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;cap-orbit-core&quot; id=&quot;cap-icon&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;cap-detail-content&quot; id=&quot;cap-detail-content&quot;&gt;
+        &lt;div class=&quot;cap-heading&quot;&gt;
+          &lt;span class=&quot;viz-badge&quot; id=&quot;cap-status&quot;&gt;Direkt&lt;/span&gt;
+          &lt;span class=&quot;text-small text-muted&quot; id=&quot;cap-category-label&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h2 id=&quot;cap-title&quot;&gt;&lt;/h2&gt;
+        &lt;p id=&quot;cap-summary&quot;&gt;&lt;/p&gt;
+
+        &lt;div class=&quot;cap-action-block&quot;&gt;
+          &lt;h3&gt;Das kann ich dabei konkret&lt;/h3&gt;
+          &lt;ul id=&quot;cap-actions&quot;&gt;&lt;/ul&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;cap-boundary&quot;&gt;
+          &lt;i data-lucide=&quot;shield-check&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+          &lt;div&gt;
+            &lt;span class=&quot;text-small text-muted&quot;&gt;Verbindung, Freigabe oder Grenze&lt;/span&gt;
+            &lt;div id=&quot;cap-boundary-text&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;cap-category-section&quot; aria-labelledby=&quot;cap-category-heading&quot;&gt;
+    &lt;div class=&quot;cap-section-heading&quot;&gt;
+      &lt;h3 id=&quot;cap-category-heading&quot;&gt;Fähigkeiten dieser Kategorie&lt;/h3&gt;
+      &lt;span class=&quot;text-small text-muted&quot; id=&quot;cap-category-count&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;viz-grid&quot; id=&quot;cap-tiles&quot;&gt;&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  #codex-capability-dashboard {
+    display: grid;
+    width: 100%;
+    gap: 1rem;
+    color: var(--foreground);
+  }
+
+  #codex-capability-dashboard .cap-overview {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  #codex-capability-dashboard .cap-overview-labels,
+  #codex-capability-dashboard .cap-section-heading,
+  #codex-capability-dashboard .cap-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  #codex-capability-dashboard .cap-progress-track {
+    height: 0.3rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--muted);
+  }
+
+  #codex-capability-dashboard .cap-progress-track span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--viz-series-1);
+    transition: width 420ms ease;
+  }
+
+  #codex-capability-dashboard .cap-detail-layout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  #codex-capability-dashboard .cap-detail-content {
+    display: grid;
+    min-width: 0;
+    gap: 0.75rem;
+  }
+
+  #codex-capability-dashboard .cap-detail-content h2,
+  #codex-capability-dashboard .cap-detail-content h3,
+  #codex-capability-dashboard .cap-detail-content p,
+  #codex-capability-dashboard .cap-detail-content ul,
+  #codex-capability-dashboard .cap-section-heading h3 {
+    margin: 0;
+  }
+
+  #codex-capability-dashboard .cap-action-block {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  #codex-capability-dashboard .cap-action-block ul {
+    display: grid;
+    gap: 0.35rem;
+    padding-inline-start: 1.2rem;
+  }
+
+  #codex-capability-dashboard .cap-boundary {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  #codex-capability-dashboard .cap-boundary svg {
+    flex: 0 0 auto;
+    color: var(--foreground);
+  }
+
+  #codex-capability-dashboard .cap-category-section {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  #codex-capability-dashboard .cap-orbit {
+    position: relative;
+    width: 4.75rem;
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+  }
+
+  #codex-capability-dashboard .cap-orbit-ring,
+  #codex-capability-dashboard .cap-orbit-marker {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+
+  #codex-capability-dashboard .cap-orbit-ring {
+    inset: 0.35rem;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--viz-series-1) 9%, transparent);
+  }
+
+  #codex-capability-dashboard .cap-orbit-marker {
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  #codex-capability-dashboard .cap-orbit-marker span {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-left: -0.3rem;
+    border-radius: 50%;
+    background: var(--viz-series-1);
+    box-shadow: 0 0 0 0.2rem var(--card);
+  }
+
+  #codex-capability-dashboard .cap-orbit-core {
+    position: absolute;
+    inset: 1.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--accent-foreground);
+    background: var(--accent);
+  }
+
+  #codex-capability-dashboard .cap-orbit.is-moving .cap-orbit-ring {
+    animation: cap-ring-settle 360ms ease;
+  }
+
+  #codex-capability-dashboard .cap-detail-content.is-changing {
+    animation: cap-content-settle 300ms ease;
+  }
+
+  @keyframes cap-ring-settle {
+    50% {
+      transform: scale(0.94);
+    }
+  }
+
+  @keyframes cap-content-settle {
+    from {
+      transform: translateY(0.35rem);
+      opacity: 0.7;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 540px) {
+    #codex-capability-dashboard .cap-detail-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #codex-capability-dashboard .cap-orbit {
+      justify-self: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #codex-capability-dashboard .cap-progress-track span,
+    #codex-capability-dashboard .cap-orbit-marker {
+      transition: none;
+    }
+
+    #codex-capability-dashboard .cap-orbit.is-moving .cap-orbit-ring,
+    #codex-capability-dashboard .cap-detail-content.is-changing {
+      animation: none;
+    }
+  }
+&lt;/style&gt;
+
+&lt;script&gt;
+  (() =&gt; {
+    const root = document.getElementById(&quot;codex-capability-dashboard&quot;);
+    if (!root) return;
+
+    const categories = [
+      {
+        id: &quot;denken&quot;,
+        label: &quot;Denken &amp; Recherche&quot;,
+        items: [
+          {
+            number: 1,
+            id: &quot;analyse-beratung&quot;,
+            title: &quot;Analyse &amp; Beratung&quot;,
+            icon: &quot;brain-circuit&quot;,
+            status: &quot;Direkt&quot;,
+            summary: &quot;Komplexe Themen werden verständlich zerlegt, bewertet und in belastbare Entscheidungen oder nächste Schritte übersetzt.&quot;,
+            actions: [
+              &quot;Sachverhalte erklären, strukturieren und priorisieren&quot;,
+              &quot;Varianten, Risiken, Abhängigkeiten und Zielkonflikte vergleichen&quot;,
+              &quot;Roadmaps, Checklisten, Szenarien und Entscheidungsmatrizen erstellen&quot;
+            ],
+            boundary: &quot;Bei Medizin, Recht, Steuern oder Finanzen unterstütze ich fachlich, ersetze aber keine verbindliche professionelle Beratung.&quot;
+          },
+          {
+            number: 2,
+            id: &quot;schreiben-uebersetzen&quot;,
+            title: &quot;Schreiben &amp; Übersetzen&quot;,
+            icon: &quot;languages&quot;,
+            status: &quot;Direkt&quot;,
+            summary: &quot;Texte lassen sich neu verfassen, gezielt überarbeiten, an Ton und Zielgruppe anpassen oder in andere Sprachen übertragen.&quot;,
+            actions: [
+              &quot;E-Mails, Briefe, Berichte, Briefings und Dokumentationen schreiben&quot;,
+              &quot;Texte kürzen, präzisieren, vereinfachen oder stilistisch anpassen&quot;,
+              &quot;Rechtschreibung, Grammatik, Tonalität und Lesefluss prüfen&quot;
+            ],
+            boundary: &quot;Vorhandene Formulierungen und sensible Aussagen kann ich bewusst erhalten oder sichtbar als unsicher kennzeichnen.&quot;
+          },
+          {
+            number: 3,
+            id: &quot;recherche-quellen&quot;,
+            title: &quot;Recherche &amp; Quellen&quot;,
+            icon: &quot;search&quot;,
+            status: &quot;Direkt / situativ&quot;,
+            summary: &quot;Aktuelle Informationen können im Web geprüft, aus mehreren Quellen abgeglichen und mit anklickbaren Belegen zusammengeführt werden.&quot;,
+            actions: [
+              &quot;Aktuelle Nachrichten, Regeln, Preise, Termine und Produktdaten prüfen&quot;,
+              &quot;Primärquellen, offizielle Dokumentation, Studien und PDFs auswerten&quot;,
+              &quot;Fakten, Schlussfolgerungen und Vermutungen klar voneinander trennen&quot;
+            ],
+            boundary: &quot;Paywalls, Logins, CAPTCHAs oder technische Sperren können den Zugriff begrenzen; private Inhalte benötigen eine autorisierte Verbindung.&quot;
+          }
+        ]
+      },
+      {
+        id: &quot;entwicklung&quot;,
+        label: &quot;Entwicklung &amp; Steuerung&quot;,
+        items: [
+          {
+            number: 4,
+            id: &quot;dateien-arbeitsbereiche&quot;,
+            title: &quot;Dateien &amp; Arbeitsbereiche&quot;,
+            icon: &quot;folder-open&quot;,
+            status: &quot;Direkt&quot;,
+            summary: &quot;Freigegebene Ordner und Dateien können tief untersucht, gezielt verändert und nachvollziehbar dokumentiert werden.&quot;,
+            actions: [
+              &quot;Dateien, Inhalte, Konfigurationen und Logs schnell durchsuchen&quot;,
+              &quot;Neue Dateien anlegen und bestehende Dateien präzise patchen&quot;,
+              &quot;Inventare, Unterschiede, Manifeste und Änderungsprotokolle erstellen&quot;
+            ],
+            boundary: &quot;Ich schreibe nur in freigegebene Bereiche und lösche keine Inhalte ohne ausdrücklichen Auftrag.&quot;
+          },
+          {
+            number: 5,
+            id: &quot;softwareentwicklung&quot;,
+            title: &quot;Softwareentwicklung&quot;,
+            icon: &quot;code-2&quot;,
+            status: &quot;Direkt / situativ&quot;,
+            summary: &quot;Bestehende Codebasen lassen sich verstehen, erweitern, debuggen, testen und auf Qualität sowie Sicherheit prüfen.&quot;,
+            actions: [
+              &quot;Frontend-, Backend-, Full-Stack-, Skript- und CLI-Funktionen bauen&quot;,
+              &quot;Fehler reproduzieren, Ursachen eingrenzen und gezielt beheben&quot;,
+              &quot;Tests, Linting, Typprüfung, Build, Performance und Barrierefreiheit prüfen&quot;
+            ],
+            boundary: &quot;Toolchains, Paketinstallationen oder Netzwerkzugriffe können zusätzliche Freigaben benötigen; Tests reduzieren Risiken, garantieren aber keine Fehlerfreiheit.&quot;
+          },
+          {
+            number: 6,
+            id: &quot;terminal-skripte&quot;,
+            title: &quot;Terminal &amp; Skripte&quot;,
+            icon: &quot;terminal&quot;,
+            status: &quot;Direkt / mit Freigabe&quot;,
+            summary: &quot;Lokale Befehle, Projekt-Skripte, Entwicklungsserver, Builds und laufende Prozesse können kontrolliert ausgeführt werden.&quot;,
+            actions: [
+              &quot;Shell-Befehle, Tests, Builds und Rebuilds ausführen&quot;,
+              &quot;Entwicklungsserver starten und ihre Ausgabe beobachten&quot;,
+              &quot;Verfügbare Laufzeiten, Bibliotheken und Terminalzustände prüfen&quot;
+            ],
+            boundary: &quot;Sandbox, Netzwerk- und Dateirechte bleiben aktiv; Sicherheitsmechanismen werden nicht umgangen.&quot;
+          },
+          {
+            number: 7,
+            id: &quot;git-github&quot;,
+            title: &quot;Git &amp; GitHub&quot;,
+            icon: &quot;git-branch&quot;,
+            status: &quot;Direkt / mit Verbindung&quot;,
+            summary: &quot;Lokale Änderungen und Git-Historie können geprüft und GitHub-Repositories, Issues sowie Pull Requests mit Verbindung bearbeitet werden.&quot;,
+            actions: [
+              &quot;Status, Branches, Commits und Diffs analysieren&quot;,
+              &quot;Code-Reviews und konkrete Datei-/Zeilenbefunde liefern&quot;,
+              &quot;Auf klaren Auftrag committen, pushen und Draft Pull Requests anlegen&quot;
+            ],
+            boundary: &quot;Externe Repositories werden nicht beiläufig verändert; Push und Veröffentlichung brauchen einen eindeutigen Auftrag und passende Berechtigung.&quot;
+          },
+          {
+            number: 8,
+            id: &quot;webseiten-webapps&quot;,
+            title: &quot;Webseiten &amp; Web-Apps&quot;,
+            icon: &quot;layout-dashboard&quot;,
+            status: &quot;Lokal direkt&quot;,
+            summary: &quot;Responsive Websites, Portale, Dashboards und interne Tools können im vorhandenen Designsystem gebaut und weiterentwickelt werden.&quot;,
+            actions: [
+              &quot;Layouts, Navigation, Formulare, Filter, Tabellen und Zustände umsetzen&quot;,
+              &quot;Desktop, Mobile, Kontrast, Tastaturbedienung und Performance prüfen&quot;,
+              &quot;Bestehende Premium-Optik gezielt bewahren und verfeinern&quot;
+            ],
+            boundary: &quot;Ein lokaler Build ist kein Produktionsnachweis; Hosting, Authentifizierung und echte End-to-End-Funktion werden separat geprüft.&quot;
+          },
+          {
+            number: 9,
+            id: &quot;browser-webtests&quot;,
+            title: &quot;Browsersteuerung &amp; Web-Tests&quot;,
+            icon: &quot;mouse-pointer-2&quot;,
+            status: &quot;Mit Websitefreigabe&quot;,
+            summary: &quot;Webseiten können sichtbar bedient, auf verschiedenen Breiten geprüft und in reproduzierbaren Abläufen getestet werden.&quot;,
+            actions: [
+              &quot;Navigieren, klicken, tippen, scrollen und Screenshots aufnehmen&quot;,
+              &quot;DOM, CSS, Konsole, Netzwerk und Frontendfehler untersuchen&quot;,
+              &quot;Mit Playwright automatisierte UI-Abläufe und Regressionstests erstellen&quot;
+            ],
+            boundary: &quot;Logins, CAPTCHAs und sensible Aktionen können eingreifen; der integrierte Browser teilt nicht automatisch deine normale Chrome-Sitzung.&quot;
+          },
+          {
+            number: 10,
+            id: &quot;desktop-apps&quot;,
+            title: &quot;Desktop-Apps bedienen&quot;,
+            icon: &quot;monitor&quot;,
+            status: &quot;Mit Betriebssystemfreigabe&quot;,
+            summary: &quot;Sichtbare macOS- oder Windows-Oberflächen können für App-übergreifende Abläufe und UI-Prüfungen bedient werden.&quot;,
+            actions: [
+              &quot;Menüs, Dialoge, Einstellungen und App-Abläufe nachvollziehen&quot;,
+              &quot;Klicken, tippen, navigieren und Screenshots auswerten&quot;,
+              &quot;UI-Probleme reproduzieren und nach Änderungen erneut testen&quot;
+            ],
+            boundary: &quot;Bildschirmaufnahme und Bedienungshilfen müssen freigegeben sein; Administrator- oder Sicherheitsdialoge bestätigst weiterhin du.&quot;
+          }
+        ]
+      },
+      {
+        id: &quot;design-medien&quot;,
+        label: &quot;Design &amp; Medien&quot;,
+        items: [
+          {
+            number: 11,
+            id: &quot;bilder-gestaltung&quot;,
+            title: &quot;Bilder &amp; visuelle Gestaltung&quot;,
+            icon: &quot;image&quot;,
+            status: &quot;Direkt / situativ&quot;,
+            summary: &quot;Bilder und Screenshots können analysiert, neue Visuals generiert und bestehende Bilder gezielt bearbeitet werden.&quot;,
+            actions: [
+              &quot;Layout, Kontrast, Hierarchie und Lesbarkeit visuell beurteilen&quot;,
+              &quot;Bilder generieren, retuschieren, umfärben oder neu komponieren&quot;,
+              &quot;Diagramme, Abläufe, Art Direction und konkrete Bildprompts entwickeln&quot;
+            ],
+            boundary: &quot;Generierte Details, Texte, Markenmerkmale und Personen sollten immer visuell kontrolliert werden.&quot;
+          },
+          {
+            number: 12,
+            id: &quot;canva&quot;,
+            title: &quot;Canva&quot;,
+            icon: &quot;palette&quot;,
+            status: &quot;Mit Verbindung&quot;,
+            summary: &quot;Canva-Designs können markengerecht geprüft, erstellt, bearbeitet, übersetzt und für Formate angepasst werden.&quot;,
+            actions: [
+              &quot;Brand-Kit-Abweichungen bei Farbe, Schrift, Logo und Ton melden&quot;,
+              &quot;Präsentationen, Serien-Designs und Social-Formate erstellen&quot;,
+              &quot;Texte, Bilder, Layout und eindeutiges Review-Feedback bearbeiten&quot;
+            ],
+            boundary: &quot;Die tatsächlichen Aktionen hängen von der verbundenen Canva-Berechtigung und dem zugänglichen Design ab.&quot;
+          },
+          {
+            number: 13,
+            id: &quot;biorender&quot;,
+            title: &quot;BioRender&quot;,
+            icon: &quot;microscope&quot;,
+            status: &quot;Mit Verbindung&quot;,
+            summary: &quot;Passende wissenschaftliche Icons und Figurvorlagen können gesucht und zur weiteren Bearbeitung bereitgestellt werden.&quot;,
+            actions: [
+              &quot;Die BioRender-Bibliothek nach fachlichen Motiven durchsuchen&quot;,
+              &quot;Geeignete wissenschaftliche Figurvorlagen vergleichen&quot;,
+              &quot;Icon- und Template-Metadaten für die Bearbeitung bereitstellen&quot;
+            ],
+            boundary: &quot;Die wissenschaftliche Richtigkeit der fertigen Abbildung muss anhand der zugrunde liegenden Fachinhalte geprüft werden.&quot;
+          },
+          {
+            number: 18,
+            id: &quot;praesentationen&quot;,
+            title: &quot;Präsentationen&quot;,
+            icon: &quot;presentation&quot;,
+            status: &quot;Direkt / mit Verbindung&quot;,
+            summary: &quot;Präsentationen können als PowerPoint, Google Slides oder Canva-Deck konzipiert, gestaltet, bearbeitet und geprüft werden.&quot;,
+            actions: [
+              &quot;Storyline, Gliederung und Executive-Decks entwickeln&quot;,
+              &quot;Texte, Charts, Tabellen, Bildflächen und Sprecherlogik gestalten&quot;,
+              &quot;Vorlagen ableiten sowie Folien rendern und visuell verifizieren&quot;
+            ],
+            boundary: &quot;Google Slides und Canva benötigen eine Verbindung; lokale PowerPoint-Dateien können direkt im Arbeitsbereich bearbeitet werden.&quot;
+          },
+          {
+            number: 21,
+            id: &quot;video-avatare&quot;,
+            title: &quot;Video &amp; Avatare&quot;,
+            icon: &quot;video&quot;,
+            status: &quot;Mit Verbindung / Toolchain&quot;,
+            summary: &quot;Presenter-Videos und Avatare lassen sich mit HeyGen und programmatische Videos mit Remotion planen und erzeugen.&quot;,
+            actions: [
+              &quot;Avatar, Stimme, Seitenverhältnis und Video-Prompt abstimmen&quot;,
+              &quot;Animationen, Szenen, Untertitel und Datenvisualisierung als Code bauen&quot;,
+              &quot;Videos rendern und performant in Webseiten integrieren&quot;
+            ],
+            boundary: &quot;Rechte, Einwilligung und Identität realer Personen oder Stimmen dürfen nicht vorausgesetzt werden.&quot;
+          },
+          {
+            number: 22,
+            id: &quot;musik&quot;,
+            title: &quot;Musik&quot;,
+            icon: &quot;music&quot;,
+            status: &quot;Mit Verbindung&quot;,
+            summary: &quot;Musik kann über Apple Music gesucht, als Playlist kuratiert und über Shazam identifiziert oder eingeordnet werden.&quot;,
+            actions: [
+              &quot;Künstler, Alben, Songs und Playlists im Katalog finden&quot;,
+              &quot;Songlisten mit offiziellen Metadaten und spielbaren Links anreichern&quot;,
+              &quot;Aufnahmen erkennen sowie Einflüsse und Bandbeziehungen erklären&quot;
+            ],
+            boundary: &quot;Urheberrechtlich geschützte Songtexte dürfen nicht vollständig wiedergegeben werden.&quot;
+          }
+        ]
+      },
+      {
+        id: &quot;dokumente-daten&quot;,
+        label: &quot;Dokumente &amp; Daten&quot;,
+        items: [
+          {
+            number: 14,
+            id: &quot;word-google-docs&quot;,
+            title: &quot;Word &amp; Google Docs&quot;,
+            icon: &quot;file-text&quot;,
+            status: &quot;Direkt / mit Verbindung&quot;,
+            summary: &quot;Word- und Google-Dokumente können strukturerhaltend erstellt, bearbeitet, kommentiert und visuell geprüft werden.&quot;,
+            actions: [
+              &quot;DOCX-Dateien erstellen, redlinen und gezielt korrigieren&quot;,
+              &quot;Google Docs suchen, lesen, erstellen und bearbeiten&quot;,
+              &quot;Kommentare schreiben, beantworten und auflösen&quot;
+            ],
+            boundary: &quot;Google Docs benötigt eine verbundene Berechtigung; lokale Dokumente werden mit Render- und Layoutprüfung bearbeitet.&quot;
+          },
+          {
+            number: 15,
+            id: &quot;pdf&quot;,
+            title: &quot;PDF&quot;,
+            icon: &quot;file-check-2&quot;,
+            status: &quot;Direkt&quot;,
+            summary: &quot;PDFs können gelesen, erstellt, gerendert, visuell geprüft und – soweit das Format es erlaubt – bearbeitet oder ausgefüllt werden.&quot;,
+            actions: [
+              &quot;Text, Tabellen, Seiten und Dokumentstruktur auswerten&quot;,
+              &quot;Neue PDFs und ausfüllbare Formulare erstellen oder bearbeiten&quot;,
+              &quot;Seitenumbrüche, Schriften, Überlagerungen und Layout verifizieren&quot;
+            ],
+            boundary: &quot;Schlechte Scans, Handschrift, komplexe Tabellen oder geschützte Dateien können die Erkennung und Bearbeitung begrenzen.&quot;
+          },
+          {
+            number: 16,
+            id: &quot;tabellen-excel&quot;,
+            title: &quot;Tabellen, Excel &amp; Sheets&quot;,
+            icon: &quot;table-2&quot;,
+            status: &quot;Direkt / mit Verbindung&quot;,
+            summary: &quot;Tabellendaten können erstellt, bereinigt, berechnet, visualisiert und für Excel oder Google Sheets aufbereitet werden.&quot;,
+            actions: [
+              &quot;XLSX, XLS, CSV und TSV lesen, erstellen und bearbeiten&quot;,
+              &quot;Formeln, Filter, Formatierung, Auswertungen und Diagramme aufbauen&quot;,
+              &quot;Dubletten, Lücken, Inkonsistenzen und Ausreißer prüfen&quot;
+            ],
+            boundary: &quot;Google Sheets und Live-Excel benötigen eine verbundene Sitzung; lokale Dateien können direkt geprüft werden.&quot;
+          },
+          {
+            number: 17,
+            id: &quot;datenanalyse-dashboard&quot;,
+            title: &quot;Datenanalyse &amp; Dashboards&quot;,
+            icon: &quot;bar-chart-3&quot;,
+            status: &quot;Direkt / datenabhängig&quot;,
+            summary: &quot;Datenqualität, KPIs, Ursachen, Marktgrößen und Geschäftsfragen können reproduzierbar analysiert und visuell berichtet werden.&quot;,
+            actions: [
+              &quot;SQL-/Python-Notebooks, KPI-Definitionen und semantische Kontexte erstellen&quot;,
+              &quot;Kennzahlen diagnostizieren, Entscheidungen unterstützen und Märkte schätzen&quot;,
+              &quot;Validierte Berichte, Charts, Scorecards und Dashboards bauen&quot;
+            ],
+            boundary: &quot;Fehlende Daten werden nicht erfunden; Quellen, Methodik, Vergleichszeiträume und Unsicherheiten bleiben sichtbar.&quot;
+          }
+        ]
+      },
+      {
+        id: &quot;wissen-zusammenarbeit&quot;,
+        label: &quot;Wissen &amp; Zusammenarbeit&quot;,
+        items: [
+          {
+            number: 19,
+            id: &quot;notion&quot;,
+            title: &quot;Notion&quot;,
+            icon: &quot;book-open&quot;,
+            status: &quot;Mit Verbindung&quot;,
+            summary: &quot;Notion-Inhalte können recherchiert und als strukturierte Wissensseiten, Meeting-Unterlagen oder Umsetzungspläne weitergeführt werden.&quot;,
+            actions: [
+              &quot;Informationen über mehrere Seiten recherchieren und bündeln&quot;,
+              &quot;Entscheidungen, Anleitungen, FAQs und Wikiseiten erfassen&quot;,
+              &quot;Spezifikationen in Aufgaben, Pläne und Fortschritt überführen&quot;
+            ],
+            boundary: &quot;Zugriff und Änderungen sind auf die Berechtigungen der verbundenen Notion-Umgebung begrenzt.&quot;
+          },
+          {
+            number: 20,
+            id: &quot;google-drive&quot;,
+            title: &quot;Google Drive&quot;,
+            icon: &quot;hard-drive&quot;,
+            status: &quot;Mit Verbindung&quot;,
+            summary: &quot;Drive-Dateien und -Ordner können gesucht, organisiert und mit Docs, Sheets, Slides sowie Kommentaren bearbeitet werden.&quot;,
+            actions: [
+              &quot;Dateien und Ordner suchen, abrufen, kopieren und exportieren&quot;,
+              &quot;Docs, Sheets und Slides lesen, erstellen und bearbeiten&quot;,
+              &quot;Informationen aus mehreren Dateien zu Briefings zusammenführen&quot;
+            ],
+            boundary: &quot;Es sind nur Inhalte erreichbar, für die das verbundene Konto tatsächlich berechtigt ist; Teilen erfolgt nur im klaren Auftrag.&quot;
+          },
+          {
+            number: 27,
+            id: &quot;codex-aufgaben&quot;,
+            title: &quot;Codex-Aufgaben &amp; Threads&quot;,
+            icon: &quot;messages-square&quot;,
+            status: &quot;Auf ausdrücklichen Auftrag&quot;,
+            summary: &quot;Codex-Aufgaben können gesucht, geöffnet, weitergeführt, organisiert und für längere Abläufe beobachtet werden.&quot;,
+            actions: [
+              &quot;Pläne führen, Fortschritt aktualisieren und Ergebnisse zusammenführen&quot;,
+              &quot;Aufgaben lesen, öffnen, umbenennen, anheften oder archivieren&quot;,
+              &quot;Neue Aufgaben, Abzweigungen oder Übergaben gezielt anlegen&quot;
+            ],
+            boundary: &quot;Neue, sichtbare Aufgaben und organisatorische Änderungen führe ich nur auf ausdrücklichen Auftrag aus.&quot;
+          },
+          {
+            number: 28,
+            id: &quot;subagenten&quot;,
+            title: &quot;Subagenten &amp; parallele Arbeit&quot;,
+            icon: &quot;users&quot;,
+            status: &quot;Auf ausdrücklichen Wunsch&quot;,
+            summary: &quot;Unabhängige Teilaufgaben können parallel an spezialisierte Agenten verteilt und anschließend kontrolliert zusammengeführt werden.&quot;,
+            actions: [
+              &quot;Recherche, Tests, Exploration oder Reviews parallelisieren&quot;,
+              &quot;Status verfolgen und Folgeaufträge an laufende Agenten senden&quot;,
+              &quot;Einzelergebnisse prüfen und zu einer Hauptantwort verdichten&quot;
+            ],
+            boundary: &quot;Subagenten werden hier nur ausdrücklich oder durch eine geltende Projektanweisung eingesetzt; parallele Schreibbereiche müssen klar getrennt sein.&quot;
+          },
+          {
+            number: 29,
+            id: &quot;automationen&quot;,
+            title: &quot;Automationen &amp; Monitoring&quot;,
+            icon: &quot;clock-3&quot;,
+            status: &quot;Situativ&quot;,
+            summary: &quot;Einmalige Erinnerungen, wiederkehrende Aufgaben und regelmäßige Prüfungen können geplant und verwaltet werden.&quot;,
+            actions: [
+              &quot;Erinnerungen, Monitore und wiederkehrende Berichte einrichten&quot;,
+              &quot;Aufgaben später wieder aufnehmen oder regelmäßig prüfen lassen&quot;,
+              &quot;Aktive, pausierte und abgeschlossene Automationen verwalten&quot;
+            ],
+            boundary: &quot;Lokale Ausführungen benötigen meist einen laufenden Computer und die geöffnete App; externe Aktionen brauchen weiterhin Verbindung und Berechtigung.&quot;
+          },
+          {
+            number: 30,
+            id: &quot;skills-plugins-mcp&quot;,
+            title: &quot;Skills, Plugins &amp; MCP&quot;,
+            icon: &quot;puzzle&quot;,
+            status: &quot;Direkt / mit Freigabe&quot;,
+            summary: &quot;Wiederverwendbare Skills, vollständige Plugins, Connectoren und Workspace-Agenten können erstellt, eingerichtet und verwaltet werden.&quot;,
+            actions: [
+              &quot;AGENTS.md und vorhandene Skills als dauerhafte Arbeitsregeln nutzen&quot;,
+              &quot;Neue Skills oder Plugins mit Manifest, Tools und Assets erstellen&quot;,
+              &quot;MCP-Verbindungen, Hooks und Workspace-Agenten konfigurieren&quot;
+            ],
+            boundary: &quot;Installationen, externe Verbindungen und Veröffentlichungen können Freigaben verlangen; Agenten gehen nur ausdrücklich live.&quot;
+          },
+          {
+            number: 33,
+            id: &quot;gedaechtnis&quot;,
+            title: &quot;Gedächtnis &amp; Arbeitsweise&quot;,
+            icon: &quot;history&quot;,
+            status: &quot;Direkt&quot;,
+            summary: &quot;Relevante frühere Präferenzen und Entscheidungen können für konsistente Arbeit genutzt und bei Unsicherheit als möglicherweise veraltet markiert werden.&quot;,
+            actions: [
+              &quot;Den aktuellen Gesprächsverlauf und relevante Erinnerungen berücksichtigen&quot;,
+              &quot;Aktuelle Anweisungen gegenüber älteren Informationen priorisieren&quot;,
+              &quot;Auf ausdrücklichen Wunsch eine Aktualisierungsnotiz vorbereiten&quot;
+            ],
+            boundary: &quot;Dauerhaftes Gedächtnis wird nicht ungefragt verändert; sensible persönliche Informationen werden nur gezielt verwendet.&quot;
+          }
+        ]
+      },
+      {
+        id: &quot;reisen-maerkte&quot;,
+        label: &quot;Reisen &amp; Märkte&quot;,
+        items: [
+          {
+            number: 23,
+            id: &quot;reisen-aktivitaeten&quot;,
+            title: &quot;Reisen, Hotels &amp; Aktivitäten&quot;,
+            icon: &quot;plane&quot;,
+            status: &quot;Mit Verbindung&quot;,
+            summary: &quot;Unterkünfte, Hoteloptionen, Touren und Aktivitäten können aktuell gesucht, verglichen und in Reisepläne übersetzt werden.&quot;,
+            actions: [
+              &quot;Booking.com-, trivago-, GetYourGuide- und CHECK24-Optionen vergleichen&quot;,
+              &quot;Preis, Bewertung, Lage, Bedingungen und Verfügbarkeit strukturieren&quot;,
+              &quot;Tagespläne, Packlisten und Entscheidungsübersichten erstellen&quot;
+            ],
+            boundary: &quot;Preise und Verfügbarkeit ändern sich; Buchung, Zahlung oder Storno benötigen eine besonders klare Bestätigung.&quot;
+          },
+          {
+            number: 24,
+            id: &quot;immobilien-marktplaetze&quot;,
+            title: &quot;Immobilien &amp; Preisvergleich&quot;,
+            icon: &quot;house&quot;,
+            status: &quot;Mit Verbindung&quot;,
+            summary: &quot;Immobilien, Kleinanzeigen und Produktangebote können gesucht, gefiltert und als belastbare Shortlist gegenübergestellt werden.&quot;,
+            actions: [
+              &quot;ImmoScout24- und Kleinanzeigen-Angebote recherchieren&quot;,
+              &quot;idealo- und CHECK24-Angebote nach relevanten Kriterien vergleichen&quot;,
+              &quot;Preis, Lage, Ausstattung, Zustand und Risiken strukturiert bewerten&quot;
+            ],
+            boundary: &quot;Echtheit, tatsächlicher Zustand und Verfügbarkeit eines Inserats lassen sich aus dem Angebot allein nicht garantieren.&quot;
+          }
+        ]
+      },
+      {
+        id: &quot;openai-publishing&quot;,
+        label: &quot;OpenAI &amp; Veröffentlichung&quot;,
+        items: [
+          {
+            number: 25,
+            id: &quot;openai-entwicklung&quot;,
+            title: &quot;OpenAI-Entwicklung&quot;,
+            icon: &quot;bot&quot;,
+            status: &quot;Dokumentation direkt&quot;,
+            summary: &quot;OpenAI-basierte Apps, Agenten und Tools können mit aktueller Dokumentation geplant, entwickelt, getestet und diagnostiziert werden.&quot;,
+            actions: [
+              &quot;Modellwahl, Migration, Prompting und Agents SDK unterstützen&quot;,
+              &quot;ChatGPT Apps mit MCP-Server und Widget-Oberfläche bauen&quot;,
+              &quot;API-Fehler diagnostizieren und App-Submissions vorbereiten&quot;
+            ],
+            boundary: &quot;API-Nutzung benötigt einen sicher eingerichteten Schlüssel; Zugangsdaten werden nicht als Klartext im Chat behandelt.&quot;
+          },
+          {
+            number: 26,
+            id: &quot;sites-veroeffentlichung&quot;,
+            title: &quot;Sites &amp; Veröffentlichung&quot;,
+            icon: &quot;globe-2&quot;,
+            status: &quot;Mit Verbindung&quot;,
+            summary: &quot;Sites-Projekte können weiterentwickelt, versioniert und mit nachvollziehbarem Quellstand produktiv bereitgestellt werden.&quot;,
+            actions: [
+              &quot;Bestehende Projekt-ID, Quellstand und Laufzeitbindungen prüfen&quot;,
+              &quot;Versionen speichern, deployen und den Deploymentstatus kontrollieren&quot;,
+              &quot;Validierte Analyseberichte als Sites-Paket veröffentlichen&quot;
+            ],
+            boundary: &quot;Jede Deployment-URL ist produktiv; Datenschutz, Freigabe, Rechtsseiten und echte Online-QA gehören vor die Veröffentlichung.&quot;
+          }
+        ]
+      },
+      {
+        id: &quot;module-erweiterungen&quot;,
+        label: &quot;Module &amp; Erweiterungen&quot;,
+        items: [
+          {
+            number: 31,
+            id: &quot;sichtbare-fachmodule&quot;,
+            title: &quot;Sichtbare Fachmodule&quot;,
+            icon: &quot;blocks&quot;,
+            status: &quot;Situativ&quot;,
+            summary: &quot;Die Sitzung bündelt spezialisierte Module für Browser, Design, Daten, Office, Entwicklung, Wissen, Reisen und Katalogsuche.&quot;,
+            actions: [
+              &quot;Browser-, Computer-, Bild-, Canva-, HeyGen- und BioRender-Module nutzen&quot;,
+              &quot;Datenanalyse-, Office-, GitHub-, OpenAI- und Sites-Workflows ausführen&quot;,
+              &quot;Drive-, Notion-, Musik-, Reise-, Immobilien- und Produktsuchen verbinden&quot;
+            ],
+            boundary: &quot;Tatsächliche Nutzbarkeit hängt von Anmeldung, Tarif, Region, Workspace-Regeln und Berechtigungen ab.&quot;
+          },
+          {
+            number: 32,
+            id: &quot;installierbare-plugins&quot;,
+            title: &quot;Installierbare Plugins&quot;,
+            icon: &quot;plug&quot;,
+            status: &quot;Installierbar&quot;,
+            summary: &quot;Weitere Connectoren sind verfügbar, in dieser Umgebung aber noch nicht installiert oder mit einem Konto verbunden.&quot;,
+            actions: [
+              &quot;Atlassian Rovo, Box, Figma und Gmail ergänzen&quot;,
+              &quot;Google Calendar, Outlook Calendar und Outlook Email verbinden&quot;,
+              &quot;SharePoint, Slack und Teams installieren&quot;
+            ],
+            boundary: &quot;Installation, Kontoverbindung und gegebenenfalls eine Workspace-Freigabe sind erforderlich, bevor private Inhalte erreichbar sind.&quot;
+          }
+        ]
+      },
+      {
+        id: &quot;sicherheit-auftrag&quot;,
+        label: &quot;Sicherheit &amp; guter Auftrag&quot;,
+        items: [
+          {
+            number: 34,
+            id: &quot;sicherheit-datenschutz&quot;,
+            title: &quot;Sicherheit &amp; Datenschutz&quot;,
+            icon: &quot;shield-check&quot;,
+            status: &quot;Immer aktiv&quot;,
+            summary: &quot;Datei-, Netzwerk- und App-Rechte werden respektiert; sensible Inhalte und folgenschwere Aktionen werden bewusst kontrolliert.&quot;,
+            actions: [
+              &quot;Ziele prüfen, bevor etwas überschrieben, verschoben oder gelöscht wird&quot;,
+              &quot;Private Inhalte, Geheimnisse und Zahlungsdaten gezielt schützen&quot;,
+              &quot;Prompt-Injection, veraltete Behauptungen und externe Risiken prüfen&quot;
+            ],
+            boundary: &quot;Riskante oder schwer rückgängig zu machende Aktionen können eine ausdrückliche Freigabe erfordern.&quot;
+          },
+          {
+            number: 35,
+            id: &quot;grenzen&quot;,
+            title: &quot;Klare Grenzen&quot;,
+            icon: &quot;ban&quot;,
+            status: &quot;Immer aktiv&quot;,
+            summary: &quot;Zugriff, Sicherheit, Urheberrecht und reale Außenwirkung setzen klare Grenzen, die nicht stillschweigend umgangen werden.&quot;,
+            actions: [
+              &quot;Keine Passwörter, 2FA-Codes, CAPTCHAs oder Sicherheitskontrollen umgehen&quot;,
+              &quot;Keine heimlichen Nachrichten, Käufe, Löschungen oder Veröffentlichungen ausführen&quot;,
+              &quot;Keine Daten ohne Datei, öffentliche Quelle oder autorisierten Connector beschaffen&quot;
+            ],
+            boundary: &quot;Ich kann Fehler nicht vollständig ausschließen, keine physische Handlung ausführen und keine professionelle Haftung übernehmen.&quot;
+          },
+          {
+            number: 36,
+            id: &quot;geeignete-auftraege&quot;,
+            title: &quot;Besonders geeignete Aufträge&quot;,
+            icon: &quot;list-checks&quot;,
+            status: &quot;Orientierung&quot;,
+            summary: &quot;Am stärksten sind Aufträge, die Analyse, gezielte Umsetzung und überprüfbare Abnahme zu einem klaren Endergebnis verbinden.&quot;,
+            actions: [
+              &quot;Projekt analysieren, Fehler beheben und Build sowie Tests ausführen&quot;,
+              &quot;Dokumente, Daten oder Angebote prüfen und eine Entscheidungsvorlage erstellen&quot;,
+              &quot;Website im vorhandenen Designsystem bauen und erst nach Freigabe veröffentlichen&quot;
+            ],
+            boundary: &quot;Ein konkretes Ziel und Abschlusskriterium helfen, Arbeitstiefe, Reichweite und Prüfungen passend zu wählen.&quot;
+          },
+          {
+            number: 37,
+            id: &quot;zuverlaessige-ergebnisse&quot;,
+            title: &quot;Zuverlässige Ergebnisse&quot;,
+            icon: &quot;target&quot;,
+            status: &quot;Orientierung&quot;,
+            summary: &quot;Ein normal formulierter Auftrag reicht; Ziel, Kontext, Grenzen und Abschlusskriterium machen das Ergebnis besonders belastbar.&quot;,
+            actions: [
+              &quot;Ziel benennen: Was soll am Ende wirklich vorliegen?&quot;,
+              &quot;Kontext geben: Welche Dateien, Links oder Projekte sind relevant?&quot;,
+              &quot;Grenzen und Prüfung festlegen: Was bleibt unverändert und woran gilt es als fertig?&quot;
+            ],
+            boundary: &quot;Fehlende Fakten werden nicht erfunden; bei riskanten Unklarheiten wird lieber eine sichere, kleine Verbesserung gewählt.&quot;
+          }
+        ]
+      }
+    ];
+
+    const categorySelect = root.querySelector(&quot;#cap-category-select&quot;);
+    const itemSelect = root.querySelector(&quot;#cap-item-select&quot;);
+    const positionLabel = root.querySelector(&quot;#cap-position&quot;);
+    const progress = root.querySelector(&quot;#cap-progress&quot;);
+    const categoryLabel = root.querySelector(&quot;#cap-category-label&quot;);
+    const statusLabel = root.querySelector(&quot;#cap-status&quot;);
+    const title = root.querySelector(&quot;#cap-title&quot;);
+    const summary = root.querySelector(&quot;#cap-summary&quot;);
+    const actions = root.querySelector(&quot;#cap-actions&quot;);
+    const boundary = root.querySelector(&quot;#cap-boundary-text&quot;);
+    const tiles = root.querySelector(&quot;#cap-tiles&quot;);
+    const categoryHeading = root.querySelector(&quot;#cap-category-heading&quot;);
+    const categoryCount = root.querySelector(&quot;#cap-category-count&quot;);
+    const orbit = root.querySelector(&quot;#cap-orbit&quot;);
+    const orbitMarker = root.querySelector(&quot;#cap-orbit-marker&quot;);
+    const icon = root.querySelector(&quot;#cap-icon&quot;);
+    const detailContent = root.querySelector(&quot;#cap-detail-content&quot;);
+    const allItems = categories.flatMap((category) =&gt; category.items);
+    const totalItems = allItems.length;
+    let activeCategoryId = categories[0].id;
+    let activeItemId = categories[0].items[0].id;
+
+    function getActiveCategory() {
+      return categories.find((category) =&gt; category.id === activeCategoryId) || categories[0];
+    }
+
+    function getActiveItem() {
+      const category = getActiveCategory();
+      return category.items.find((item) =&gt; item.id === activeItemId) || category.items[0];
+    }
+
+    function populateCategories() {
+      categories.forEach((category) =&gt; {
+        const option = document.createElement(&quot;option&quot;);
+        option.value = category.id;
+        option.textContent = `${category.label} (${category.items.length})`;
+        categorySelect.appendChild(option);
+      });
+      categorySelect.value = activeCategoryId;
+    }
+
+    function populateItems() {
+      const category = getActiveCategory();
+      itemSelect.replaceChildren();
+      category.items.forEach((item) =&gt; {
+        const option = document.createElement(&quot;option&quot;);
+        option.value = item.id;
+        option.textContent = item.title;
+        itemSelect.appendChild(option);
+      });
+      itemSelect.value = activeItemId;
+    }
+
+    function renderTiles() {
+      const category = getActiveCategory();
+      tiles.replaceChildren();
+      category.items.forEach((item) =&gt; {
+        const button = document.createElement(&quot;button&quot;);
+        button.type = &quot;button&quot;;
+        button.className = &quot;btn viz-tile&quot;;
+        button.textContent = item.title;
+        button.setAttribute(&quot;aria-label&quot;, `${item.title}, ${item.status}`);
+        button.setAttribute(&quot;aria-pressed&quot;, String(item.id === activeItemId));
+        button.addEventListener(&quot;click&quot;, () =&gt; {
+          activeItemId = item.id;
+          itemSelect.value = activeItemId;
+          render();
+        });
+        tiles.appendChild(button);
+      });
+      categoryHeading.textContent = category.label;
+      categoryCount.textContent = `${category.items.length} ${category.items.length === 1 ? &quot;Bereich&quot; : &quot;Bereiche&quot;}`;
+    }
+
+    function restartAnimation(element, className) {
+      element.classList.remove(className);
+      void element.offsetWidth;
+      element.classList.add(className);
+    }
+
+    function render() {
+      const category = getActiveCategory();
+      const item = getActiveItem();
+      const orderedIndex = allItems.findIndex((entry) =&gt; entry.number === item.number);
+      const angle = (item.number - 1) * (360 / totalItems);
+
+      categoryLabel.textContent = category.label;
+      statusLabel.textContent = item.status;
+      title.textContent = item.title;
+      summary.textContent = item.summary;
+      boundary.textContent = item.boundary;
+      positionLabel.textContent = `Bereich ${item.number} von ${totalItems}`;
+      progress.style.width = `${((item.number) / totalItems) * 100}%`;
+      orbitMarker.style.transform = `rotate(${angle}deg)`;
+      icon.replaceChildren();
+
+      const iconElement = document.createElement(&quot;i&quot;);
+      iconElement.setAttribute(&quot;data-lucide&quot;, item.icon);
+      iconElement.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+      icon.appendChild(iconElement);
+
+      actions.replaceChildren();
+      item.actions.forEach((action) =&gt; {
+        const listItem = document.createElement(&quot;li&quot;);
+        listItem.textContent = action;
+        actions.appendChild(listItem);
+      });
+
+      renderTiles();
+      restartAnimation(orbit, &quot;is-moving&quot;);
+      restartAnimation(detailContent, &quot;is-changing&quot;);
+
+      if (window.lucide &amp;&amp; typeof window.lucide.createIcons === &quot;function&quot;) {
+        window.lucide.createIcons({ attrs: { width: 16, height: 16 } });
+      }
+
+      if (orderedIndex &lt; 0) {
+        positionLabel.textContent = `Bereich ${item.number}`;
+      }
+    }
+
+    categorySelect.addEventListener(&quot;change&quot;, () =&gt; {
+      activeCategoryId = categorySelect.value;
+      activeItemId = getActiveCategory().items[0].id;
+      populateItems();
+      render();
+    });
+
+    itemSelect.addEventListener(&quot;change&quot;, () =&gt; {
+      activeItemId = itemSelect.value;
+      render();
+    });
+
+    populateCategories();
+    populateItems();
+    render();
+  })();
+&lt;/script&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>
