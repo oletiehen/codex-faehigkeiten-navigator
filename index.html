@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Interaktiver Navigator mit 37 Codex-Fähigkeitsbereichen in neun Kategorien.">
+<meta name="description" content="Interaktiver Codex-Fähigkeiten- und Praxis-Aggregator mit 37 Fähigkeiten und 24 sofort nutzbaren Beispielen.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Codex – Fähigkeiten-Navigator</title>
+<title>Codex – Fähigkeiten- und Praxis-Aggregator</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 </head>
 <body>
-<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Codex – Fähigkeiten-Navigator" srcdoc="&lt;!doctype html&gt;
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Codex – Fähigkeiten- und Praxis-Aggregator" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;de&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
-&lt;title&gt;Codex – Fähigkeiten-Navigator&lt;/title&gt;
+&lt;title&gt;Codex – Fähigkeiten- und Praxis-Aggregator&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
   background-color: var(
@@ -936,14 +936,159 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;/div&gt;
     &lt;div class=&quot;viz-grid&quot; id=&quot;cap-tiles&quot;&gt;&lt;/div&gt;
   &lt;/section&gt;
+
+  &lt;section class=&quot;cap-practice-section&quot; aria-labelledby=&quot;practice-heading&quot;&gt;
+    &lt;div class=&quot;cap-practice-intro&quot;&gt;
+      &lt;span class=&quot;cap-editorial-kicker&quot;&gt;Praxis-Aggregator&lt;/span&gt;
+      &lt;span class=&quot;cap-gold-line&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;h2 id=&quot;practice-heading&quot;&gt;Sofort nutzbare Codex-Aufträge&lt;/h2&gt;
+      &lt;p&gt;Öffentlich sichere Beispiele aus deinen bisherigen Themenfeldern – mit Ergebnis, benötigtem Kontext, Abnahme und kopierbarer Aufforderung.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;viz-controls&quot; aria-label=&quot;Praxisbeispiele filtern&quot;&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;practice-area-select&quot;&gt;
+        Anwendungsbereich
+        &lt;select class=&quot;form-select&quot; id=&quot;practice-area-select&quot;&gt;&lt;/select&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;practice-depth-select&quot;&gt;
+        Arbeitstiefe
+        &lt;select class=&quot;form-select&quot; id=&quot;practice-depth-select&quot;&gt;
+          &lt;option value=&quot;all&quot;&gt;Alle Arbeitstiefen&lt;/option&gt;
+          &lt;option value=&quot;quick&quot;&gt;Schnell klären&lt;/option&gt;
+          &lt;option value=&quot;develop&quot;&gt;Ausarbeiten&lt;/option&gt;
+          &lt;option value=&quot;end-to-end&quot;&gt;End-to-End&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;cap-practice-meta&quot;&gt;
+      &lt;span id=&quot;practice-filter-count&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;text-small text-muted&quot; id=&quot;practice-total-count&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;viz-grid&quot; id=&quot;practice-tiles&quot; aria-label=&quot;Passende Praxisbeispiele&quot;&gt;&lt;/div&gt;
+
+    &lt;section class=&quot;card&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+      &lt;div class=&quot;cap-practice-detail&quot; id=&quot;practice-detail&quot;&gt;
+        &lt;div class=&quot;cap-practice-topline&quot;&gt;
+          &lt;div class=&quot;viz-row&quot;&gt;
+            &lt;span class=&quot;viz-badge&quot; id=&quot;practice-depth&quot;&gt;&lt;/span&gt;
+            &lt;span class=&quot;viz-badge&quot; id=&quot;practice-capability&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span class=&quot;text-small text-muted&quot; id=&quot;practice-area-label&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;h2 id=&quot;practice-title&quot;&gt;&lt;/h2&gt;
+        &lt;p id=&quot;practice-example&quot;&gt;&lt;/p&gt;
+
+        &lt;dl class=&quot;cap-rubric-grid&quot;&gt;
+          &lt;div&gt;
+            &lt;dt&gt;Ergebnis&lt;/dt&gt;
+            &lt;dd id=&quot;practice-outcome&quot;&gt;&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;dt&gt;Codex übernimmt&lt;/dt&gt;
+            &lt;dd id=&quot;practice-does&quot;&gt;&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;dt&gt;Benötigt&lt;/dt&gt;
+            &lt;dd id=&quot;practice-needs&quot;&gt;&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;dt&gt;Abnahme &amp; Grenze&lt;/dt&gt;
+            &lt;dd id=&quot;practice-guardrail&quot;&gt;&lt;/dd&gt;
+          &lt;/div&gt;
+        &lt;/dl&gt;
+
+        &lt;label class=&quot;form-label&quot; for=&quot;practice-prompt&quot;&gt;
+          Sofort-Prompt für Codex
+          &lt;textarea class=&quot;form-control cap-prompt&quot; id=&quot;practice-prompt&quot; rows=&quot;9&quot; readonly&gt;&lt;/textarea&gt;
+        &lt;/label&gt;
+
+        &lt;div class=&quot;viz-row&quot;&gt;
+          &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; id=&quot;copy-practice-prompt&quot;&gt;
+            &lt;i data-lucide=&quot;copy&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+            &lt;span id=&quot;copy-practice-label&quot;&gt;Prompt kopieren&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;span class=&quot;text-small text-muted&quot; id=&quot;copy-practice-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/section&gt;
 &lt;/div&gt;
 
 &lt;style&gt;
   #codex-capability-dashboard {
+    color-scheme: light dark;
+    --olaf-ivory: light-dark(#f7f2ea, #0d0d0f);
+    --olaf-surface: light-dark(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.065));
+    --olaf-surface-soft: light-dark(#efe4d4, #20252c);
+    --olaf-ink: light-dark(#102235, #f7f2ea);
+    --olaf-muted: light-dark(#5b5f66, #c8c3ba);
+    --olaf-navy: #17324d;
+    --olaf-deep-navy: #102235;
+    --olaf-gold: #c8a45d;
+    --olaf-line: light-dark(rgba(23, 50, 77, 0.16), rgba(247, 242, 234, 0.16));
+    --olaf-gold-line: rgba(200, 164, 93, 0.42);
+    --background: var(--olaf-ivory);
+    --foreground: var(--olaf-ink);
+    --card: var(--olaf-surface);
+    --card-foreground: var(--olaf-ink);
+    --muted: color-mix(in srgb, var(--olaf-ink) 9%, transparent);
+    --muted-foreground: var(--olaf-muted);
+    --primary: light-dark(var(--olaf-navy), var(--olaf-gold));
+    --primary-foreground: light-dark(#f7f2ea, #102235);
+    --accent: light-dark(var(--olaf-surface-soft), var(--olaf-navy));
+    --accent-foreground: light-dark(var(--olaf-navy), #f7f2ea);
+    --border: var(--olaf-line);
+    --input: var(--olaf-line);
+    --ring: var(--olaf-gold);
+    --viz-series-1: var(--olaf-gold);
+    box-sizing: border-box;
     display: grid;
     width: 100%;
     gap: 1rem;
     color: var(--foreground);
+    padding: clamp(1rem, 2.8vw, 2rem);
+    border-top: 1px solid var(--olaf-gold-line);
+    background:
+      radial-gradient(circle at 12% 4%, color-mix(in srgb, var(--olaf-gold) 14%, transparent), transparent 22rem),
+      radial-gradient(circle at 92% 28%, color-mix(in srgb, var(--olaf-navy) 10%, transparent), transparent 24rem),
+      linear-gradient(180deg, var(--olaf-ivory), color-mix(in srgb, var(--olaf-ivory) 88%, var(--olaf-surface-soft)));
+    box-shadow:
+      inset 0 1px color-mix(in srgb, var(--olaf-surface) 72%, transparent),
+      inset 0 5rem 7rem -8rem color-mix(in srgb, var(--olaf-deep-navy) 30%, transparent);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
+  }
+
+  #codex-capability-dashboard h2,
+  #codex-capability-dashboard h3 {
+    color: var(--foreground);
+    font-family: Georgia, &quot;Times New Roman&quot;, serif;
+    font-weight: 500;
+  }
+
+  #codex-capability-dashboard .card {
+    border-radius: 0;
+    border-color: var(--olaf-line);
+    background: var(--olaf-surface);
+    box-shadow: 0 1rem 2.8rem color-mix(in srgb, var(--olaf-deep-navy) 8%, transparent);
+  }
+
+  #codex-capability-dashboard .btn,
+  #codex-capability-dashboard .form-select,
+  #codex-capability-dashboard .form-control {
+    border-radius: 0;
+  }
+
+  #codex-capability-dashboard .btn[aria-pressed=&quot;true&quot;] {
+    border-color: var(--olaf-gold);
+  }
+
+  #codex-capability-dashboard .form-select:focus,
+  #codex-capability-dashboard .form-control:focus,
+  #codex-capability-dashboard .btn:focus-visible {
+    outline-color: var(--olaf-gold);
   }
 
   #codex-capability-dashboard .cap-overview {
@@ -964,7 +1109,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   #codex-capability-dashboard .cap-progress-track {
     height: 0.3rem;
     overflow: hidden;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--muted);
   }
 
@@ -972,7 +1117,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     display: block;
     height: 100%;
     width: 0;
-    border-radius: inherit;
+    border-radius: 0;
     background: var(--viz-series-1);
     transition: width 420ms ease;
   }
@@ -1027,6 +1172,94 @@ html&gt;body{padding:0}&lt;/style&gt;
     gap: 0.75rem;
   }
 
+  #codex-capability-dashboard .cap-practice-section {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--olaf-gold-line);
+  }
+
+  #codex-capability-dashboard .cap-practice-intro {
+    display: grid;
+    max-width: 52rem;
+    gap: 0.55rem;
+  }
+
+  #codex-capability-dashboard .cap-practice-intro h2,
+  #codex-capability-dashboard .cap-practice-intro p,
+  #codex-capability-dashboard .cap-practice-detail h2,
+  #codex-capability-dashboard .cap-practice-detail p,
+  #codex-capability-dashboard .cap-rubric-grid {
+    margin: 0;
+  }
+
+  #codex-capability-dashboard .cap-editorial-kicker {
+    color: var(--olaf-gold);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  #codex-capability-dashboard .cap-gold-line {
+    width: 3rem;
+    height: 2px;
+    background: var(--olaf-gold);
+  }
+
+  #codex-capability-dashboard .cap-practice-meta,
+  #codex-capability-dashboard .cap-practice-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  #codex-capability-dashboard .cap-practice-detail {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  #codex-capability-dashboard .cap-rubric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+
+  #codex-capability-dashboard .cap-rubric-grid &gt; div {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--olaf-line);
+  }
+
+  #codex-capability-dashboard .cap-rubric-grid dt {
+    color: var(--olaf-gold);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  #codex-capability-dashboard .cap-rubric-grid dd {
+    margin: 0;
+  }
+
+  #codex-capability-dashboard .cap-prompt {
+    min-height: 12rem;
+    resize: vertical;
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--olaf-surface) 72%, transparent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  #codex-capability-dashboard #copy-practice-prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
   #codex-capability-dashboard .cap-orbit {
     position: relative;
     width: 4.75rem;
@@ -1069,8 +1302,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    color: var(--accent-foreground);
-    background: var(--accent);
+    color: #f7f2ea;
+    background: var(--olaf-navy);
   }
 
   #codex-capability-dashboard .cap-orbit.is-moving .cap-orbit-ring {
@@ -1078,6 +1311,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   #codex-capability-dashboard .cap-detail-content.is-changing {
+    animation: cap-content-settle 300ms ease;
+  }
+
+  #codex-capability-dashboard .cap-practice-detail.is-changing {
     animation: cap-content-settle 300ms ease;
   }
 
@@ -1106,6 +1343,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     #codex-capability-dashboard .cap-orbit {
       justify-self: center;
     }
+
+    #codex-capability-dashboard .cap-rubric-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1115,7 +1356,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
 
     #codex-capability-dashboard .cap-orbit.is-moving .cap-orbit-ring,
-    #codex-capability-dashboard .cap-detail-content.is-changing {
+    #codex-capability-dashboard .cap-detail-content.is-changing,
+    #codex-capability-dashboard .cap-practice-detail.is-changing {
       animation: none;
     }
   }
@@ -1701,6 +1943,579 @@ html&gt;body{padding:0}&lt;/style&gt;
       }
     ];
 
+    const practiceAreas = [
+      { id: &quot;personal-site&quot;, label: &quot;Persönliche Website &amp; digitale Heimat&quot; },
+      { id: &quot;real-estate&quot;, label: &quot;Immobilien &amp; Verkaufscoach&quot; },
+      { id: &quot;private-pwa&quot;, label: &quot;Private Apps &amp; mobile PWA&quot; },
+      { id: &quot;travel&quot;, label: &quot;Reisen &amp; Alltagsorganisation&quot; },
+      { id: &quot;files&quot;, label: &quot;Dateien, Ordnung &amp; Datenschutz&quot; },
+      { id: &quot;github&quot;, label: &quot;GitHub &amp; Veröffentlichung&quot; },
+      { id: &quot;data&quot;, label: &quot;Dokumente, Daten &amp; Entscheidungen&quot; },
+      { id: &quot;knowledge&quot;, label: &quot;Wissen, Notion &amp; Automationen&quot; }
+    ];
+
+    const depthLabels = {
+      quick: &quot;Schnell klären&quot;,
+      develop: &quot;Ausarbeiten&quot;,
+      &quot;end-to-end&quot;: &quot;End-to-End&quot;
+    };
+
+    const practiceExamples = [
+      {
+        id: &quot;site-copy&quot;,
+        area: &quot;personal-site&quot;,
+        depth: &quot;quick&quot;,
+        capabilityId: &quot;schreiben-uebersetzen&quot;,
+        title: &quot;Biografischen Abschnitt ruhig schärfen&quot;,
+        example: &quot;Einen vorhandenen Website-Abschnitt in eine persönliche, erwachsene Ich-Perspektive bringen, ohne daraus eine Verkaufsseite zu machen.&quot;,
+        outcome: &quot;Eine präzise Textfassung plus zwei Alternativen, jeweils mit sichtbaren Annahmen und offenen Fakten.&quot;,
+        does: &quot;Codex liest den Bestand, bewahrt die Aussageabsicht und verändert nur Ton, Klarheit und Dramaturgie.&quot;,
+        needs: &quot;Den konkreten Abschnitt, seine Position auf der Seite und Hinweise, welche Aussagen unverändert bleiben müssen.&quot;,
+        guardrail: &quot;Keine neuen biografischen Behauptungen, Leistungszahlen oder privaten Details erfinden oder ungefragt veröffentlichen.&quot;,
+        prompt: `Arbeite mit dem vorhandenen Website-Abschnitt in [Datei oder eingefügter Text].
+
+Ziel: Formuliere ihn ruhig, persönlich, warm und erwachsen in ehrlicher Ich-Perspektive. Die Seite ist meine persönliche digitale Heimat – keine Verkaufsseite, Coaching-Landingpage oder Angebotsseite.
+
+Vorgehen:
+1. Benenne zuerst belegte Aussagen, mögliche Annahmen und offene Fakten.
+2. Bewahre Sinn und vorhandene Formulierungen, wo sie tragen.
+3. Erstelle eine Hauptfassung und zwei kürzere Alternativen.
+4. Markiere jede Stelle, die vor Veröffentlichung noch bestätigt werden muss.
+
+Nicht verändern oder ergänzen: [Grenzen].
+Gewünschte Länge: [Länge].`
+      },
+      {
+        id: &quot;site-design&quot;,
+        area: &quot;personal-site&quot;,
+        depth: &quot;develop&quot;,
+        capabilityId: &quot;webseiten-webapps&quot;,
+        title: &quot;Designsystem und Mobile-Qualität prüfen&quot;,
+        example: &quot;Eine bestehende Seite im Navy-Gold-Ivory-System auf Typografie, Abstände, Kontrast, Scroll-Verhalten und ruhige Interaktion prüfen.&quot;,
+        outcome: &quot;Priorisierte UX-Befunde und gezielte Verbesserungen, die das vorhandene Designsystem konsequent weiterführen.&quot;,
+        does: &quot;Codex analysiert Komponenten und CSS, setzt sichere Änderungen um und prüft Desktop, Mobile und reduzierte Bewegung.&quot;,
+        needs: &quot;Projektordner, relevante Route und die Anweisung, welche Bereiche bewusst unverändert bleiben sollen.&quot;,
+        guardrail: &quot;Keine generische Template-Optik, keine schweren Effekte und keine privaten Medien in eine öffentliche Fassung übernehmen.&quot;,
+        prompt: `Arbeite im bestehenden Webseitenprojekt [Projektordner] und baue die Struktur nicht neu.
+
+Leite zuerst das vorhandene Designsystem aus Komponenten und Styles ab. Prüfe danach die Route [Route] auf Desktop und Mobile:
+- Navy-Gold-Ivory-Farbführung
+- Serifenschrift für Überschriften und ruhige Sans-Serif-Navigation
+- Abstände, Lesbarkeit, Kontraste und visuelle Hierarchie
+- Scroll-Verhalten, Tastaturbedienung und prefers-reduced-motion
+- Performance ohne schwere Blur-, Parallax- oder Dauereffekte
+
+Setze nur klar begründete Verbesserungen um. Führe Build/Syntaxprüfung und eine visuelle Prüfung bei mindestens 1366 px, 375 px und 320 px durch.
+
+Berichte: geänderte Dateien, umgesetzte Punkte, bewusst unveränderte Bereiche, Prüfungen, Warnungen und nächste Schritte.`
+      },
+      {
+        id: &quot;site-public-release&quot;,
+        area: &quot;personal-site&quot;,
+        depth: &quot;end-to-end&quot;,
+        capabilityId: &quot;sites-veroeffentlichung&quot;,
+        title: &quot;Öffentliche Version sicher ableiten&quot;,
+        example: &quot;Aus einem privaten Master eine eigenständige öffentliche Fassung mit expliziter Inhalts- und Asset-Freigabeliste erzeugen.&quot;,
+        outcome: &quot;Ein nachvollziehbarer öffentlicher Build, bei dem jede Route, Datei und Medienressource bewusst freigegeben ist.&quot;,
+        does: &quot;Codex prüft den kanonischen Quellstand, erstellt die Allowlist, scannt den Build, testet online und dokumentiert GO oder NO-GO.&quot;,
+        needs: &quot;Kanonischer Projektpfad, gewünschte öffentliche Routen, Freigaben für Texte und Medien sowie das Zielhosting.&quot;,
+        guardrail: &quot;Private Familien-, Kontakt-, Gesundheits-, Beziehungs- oder Medieninhalte bleiben ausgeschlossen, bis sie einzeln freigegeben sind.&quot;,
+        prompt: `Bereite aus dem kanonischen privaten Master [Projektordner] eine separate öffentliche Fassung vor.
+
+Arbeite End-to-End:
+1. Verifiziere zuerst Quelle, Branch und vorhandenes Designsystem.
+2. Erstelle eine explizite Allowlist für öffentliche Routen, Texte, Assets und Metadaten.
+3. Schließe alle nicht freigegebenen privaten Inhalte technisch aus dem Build aus.
+4. Prüfe Impressum/Datenschutz/Kontaktstatus, SEO, Barrierefreiheit und Asset-Pfade.
+5. Führe Build, Syntaxprüfung, Secret-Scan, Desktop-/Mobile-QA und eine echte Online-Prüfung durch.
+6. Veröffentliche nur bei eindeutigem GO; ansonsten liefere ein konkretes NO-GO mit Blockern.
+
+Freigegeben: [Liste].
+Nicht freigegeben: alles andere.`
+      },
+      {
+        id: &quot;coach-claims&quot;,
+        area: &quot;real-estate&quot;,
+        depth: &quot;quick&quot;,
+        capabilityId: &quot;analyse-beratung&quot;,
+        title: &quot;Funktions- und Aussagenmatrix erstellen&quot;,
+        example: &quot;Versprechen einer Immobilien- oder Coach-Seite gegen tatsächlich implementierte Funktionen abgleichen.&quot;,
+        outcome: &quot;Eine klare Matrix mit den Zuständen implementiert, Konzept, teilweise vorhanden oder nicht belegt.&quot;,
+        does: &quot;Codex prüft Texte, Komponenten und reale Abläufe und schlägt wahrheitsgemäße Formulierungen vor.&quot;,
+        needs: &quot;Quellprojekt, relevante Seiten und – falls vorhanden – Testzugang oder aktuelle Funktionsnachweise.&quot;,
+        guardrail: &quot;Keine Produktbehauptung aus einem Mockup, Toast oder Platzhalter als funktionierende Live-Funktion darstellen.&quot;,
+        prompt: `Prüfe das Projekt [Projektordner] als Funktions- und Aussagenaudit.
+
+Erstelle eine Matrix mit:
+- sichtbarer Aussage oder Versprechen
+- betroffener Route/Komponente
+- tatsächlichem Implementierungsnachweis
+- Status: implementiert, teilweise, Konzept oder unbelegt
+- Risiko der aktuellen Formulierung
+- wahrheitsgemäßer Ersatztext
+
+Trenne lokalen Build, Testnachweis und echte Online-Funktion. Erfinde keine fehlenden Funktionen. Ändere zunächst nichts; liefere zuerst die priorisierte Matrix mit P0/P1/P2.`
+      },
+      {
+        id: &quot;coach-journey&quot;,
+        area: &quot;real-estate&quot;,
+        depth: &quot;develop&quot;,
+        capabilityId: &quot;webseiten-webapps&quot;,
+        title: &quot;Verkäuferreise als System ausarbeiten&quot;,
+        example: &quot;Module wie Objektcheck, Preisstrategie, Vermarktung, Gespräche und Wissen zu einer verständlichen Verkäuferreise verbinden.&quot;,
+        outcome: &quot;Eine konsistente Informationsarchitektur mit klaren Übergängen, Zuständen und ehrlicher Abgrenzung zwischen Website und Kunden-App.&quot;,
+        does: &quot;Codex ordnet bestehende Komponenten und Inhalte, schließt UX-Lücken und setzt die priorisierten Anpassungen um.&quot;,
+        needs: &quot;Bestehendes Projekt, vorhandene Module, Zielgruppe und gewünschte private oder öffentliche Sichtbarkeit.&quot;,
+        guardrail: &quot;Die Website erklärt und schafft Vertrauen; sie darf keine nicht vorhandene Kunden-App oder automatische Aktion vortäuschen.&quot;,
+        prompt: `Analysiere den vorhandenen Immobilien-Verkaufscoach in [Projektordner].
+
+Ordne die bestehenden Inhalte zu einer durchgängigen Verkäuferreise:
+1. Orientierung und Objekt-/Unterlagencheck
+2. Preis- und Marktstrategie
+3. Exposé und Vermarktungsplanung
+4. Interessenten, Gespräche und Verhandlung
+5. Aufgaben, Wissen und nächste Schritte
+
+Zeige zuerst, was bereits vorhanden ist und wo Übergänge fehlen. Bewahre Funktionen und bestehende Komponenten. Setze anschließend die priorisierten UX- und Textverbesserungen im ruhigen Navy-Gold-Ivory-System um.
+
+Prüfe Desktop, Mobile, Barrierefreiheit, Performance und klare Produktgrenzen. Website und spätere Kunden-App müssen sichtbar getrennt bleiben.`
+      },
+      {
+        id: &quot;coach-pilot&quot;,
+        area: &quot;real-estate&quot;,
+        depth: &quot;end-to-end&quot;,
+        capabilityId: &quot;softwareentwicklung&quot;,
+        title: &quot;Privaten Pilot vollständig abnehmen&quot;,
+        example: &quot;Einen geschützten Immobilien-Arbeitsbereich mit Dokumenten, Fällen, Aufgaben und Training als realistischen Pilot testen.&quot;,
+        outcome: &quot;Ein belegter End-to-End-Pilotbericht mit Testfällen, Nachweisen, offenen Risiken und klarer Freigabeentscheidung.&quot;,
+        does: &quot;Codex prüft Kernflüsse, Datenisolierung, Einwilligung, Fehlersituationen, Build und reale Online-Abläufe.&quot;,
+        needs: &quot;Pilotumgebung, erlaubte synthetische Testdaten, Zugriffsweg und vereinbarte Definition of Done.&quot;,
+        guardrail: &quot;Keine realen Kundendaten ohne Freigabe; keine automatische E-Mail, Veröffentlichung oder rechtliche, steuerliche oder notarielle Entscheidung.&quot;,
+        prompt: `Nimm den privaten Immobilien-Verkaufscoach in [Projektordner oder URL] als technischen Pilot End-to-End ab.
+
+Nutze ausschließlich freigegebene synthetische Testdaten. Prüfe:
+- Login, Nutzer- und Falldatentrennung
+- Fälle, Aufgaben, Kontakte und Aktivitäten
+- Dokumentupload, Analyse und nachvollziehbare Einwilligung
+- manuell ausgelöste E-Mail-Analyse
+- Trainingsszenarien und Fehlermeldungen
+- Desktop, Mobile, Performance und Barrierefreiheit
+- Backup-/Wiederherstellungs- sowie Datenschutzgrenzen
+
+Führe Build und automatisierte Tests aus, teste die reale Online-Version und dokumentiere jeden Nachweis. Beende mit GO, GO mit Auflagen oder NO-GO und konkreten Restpunkten.`
+      },
+      {
+        id: &quot;pwa-parity&quot;,
+        area: &quot;private-pwa&quot;,
+        depth: &quot;quick&quot;,
+        capabilityId: &quot;analyse-beratung&quot;,
+        title: &quot;Funktionsparität vor Migration sichern&quot;,
+        example: &quot;Vor einer PWA-Überarbeitung alle bestehenden Funktionen, Datenflüsse und Offline-Verhalten vollständig inventarisieren.&quot;,
+        outcome: &quot;Eine Paritätscheckliste, die verhindert, dass bei Design- oder Technikänderungen Funktionen verloren gehen.&quot;,
+        does: &quot;Codex liest Quellcode und vorhandene Tests, ordnet Funktionen und markiert unklare oder nur simulierte Bereiche.&quot;,
+        needs: &quot;Aktueller Quellordner, bekannte Soll-Funktionen und Hinweise zu besonders wichtigen mobilen Abläufen.&quot;,
+        guardrail: &quot;Noch keine Migration oder Bereinigung durchführen; zunächst vollständig verstehen und nichts entfernen.&quot;,
+        prompt: `Untersuche die bestehende PWA in [Projektordner], ohne etwas umzubauen.
+
+Erstelle eine vollständige Funktionsparitätsmatrix für:
+- Eingaben, Bearbeitung und gespeicherte Daten
+- Termine, Zeitzonen und Sortierung
+- Checklisten, Notizen und Simulationen
+- Local Storage/IndexedDB und Synchronisation
+- Service Worker, Offline-Fallback und Cache
+- iPhone-spezifische Bedienung und sichtbare Bearbeitungszustände
+
+Ordne jeden Punkt als vorhanden, teilweise, unklar oder fehlend ein und verweise auf die konkrete Datei/Funktion. Nenne anschließend die kleinste sichere Migrationsreihenfolge.`
+      },
+      {
+        id: &quot;pwa-safari&quot;,
+        area: &quot;private-pwa&quot;,
+        depth: &quot;develop&quot;,
+        capabilityId: &quot;browser-webtests&quot;,
+        title: &quot;iPhone- oder Safari-Fehler sicher eingrenzen&quot;,
+        example: &quot;Einen mobilen Login-, Cache- oder Entschlüsselungsfehler diagnostizieren, ohne vorschnell lokale Daten zu löschen.&quot;,
+        outcome: &quot;Eine belastbare Trennung zwischen Browserzustand, lokalem Speicher, Serverdaten und Konfiguration.&quot;,
+        does: &quot;Codex prüft Codepfad und sichtbare Signale und führt zuerst einen privaten oder unbenutzten Browser als sicheren Vergleich aus.&quot;,
+        needs: &quot;Exakte Fehlermeldung, betroffene URL, Gerät/Browser-Version und Erlaubnis für nicht-destruktive Tests.&quot;,
+        guardrail: &quot;Kein Cache-, PWA- oder IndexedDB-Löschen vor Export oder Sicherung der vorhandenen Daten.&quot;,
+        prompt: `Diagnostiziere den iPhone-/Safari-Fehler in [App oder Projekt] sicher und schrittweise.
+
+Fehlermeldung: [Wortlaut].
+Betroffener Ablauf: [Ablauf].
+
+Vorgehen:
+1. Rekonstruiere zuerst den technischen Pfad im Code.
+2. Teste als sicheren Split einen privaten oder bisher unbenutzten Browser.
+3. Trenne Browserzustand, lokalen Speicher, Service Worker, Serverkonfiguration und verschlüsselte Daten.
+4. Sichere oder exportiere relevante Daten, bevor irgendein lokaler Zustand gelöscht wird.
+5. Liefere Ursache, Evidenz, risikoärmste Reparatur und einen Rückfallplan.
+
+Keine Zugangsdaten im Bericht wiederholen und keine destruktive Bereinigung ohne meine ausdrückliche Freigabe.`
+      },
+      {
+        id: &quot;pwa-release&quot;,
+        area: &quot;private-pwa&quot;,
+        depth: &quot;end-to-end&quot;,
+        capabilityId: &quot;softwareentwicklung&quot;,
+        title: &quot;Private PWA releasefest machen&quot;,
+        example: &quot;Eine mobile PWA funktionsgleich, offline-tauglich und datenschutzsicher bis zur überprüften Online-Version bringen.&quot;,
+        outcome: &quot;Ein veröffentlichter, cache-sicher getesteter Stand mit belegter Feature-Parität und Mobile-QA.&quot;,
+        does: &quot;Codex implementiert gezielte Änderungen, aktualisiert Tests und Cache-Version, scannt private Daten und verifiziert die reale URL.&quot;,
+        needs: &quot;Kanonischer Quellstand, Zielhosting, Sichtbarkeit, freigegebene Daten und klare Abnahmekriterien.&quot;,
+        guardrail: &quot;Private Buchungslinks, Gesundheitsdaten, Zugangsdaten und lokale Nutzerdaten bleiben aus dem öffentlichen Build ausgeschlossen.&quot;,
+        prompt: `Bringe die private PWA in [Projektordner] End-to-End auf einen releasefähigen Stand.
+
+Erhalte vollständig die dokumentierte Funktionsparität. Prüfe und verbessere gezielt:
+- mobile Bearbeitung auf iPhone
+- Zeitzonen und Datumslogik
+- lokale Speicherung und sichere Synchronisation
+- Service Worker, Offline-Fallback und Cache-Version
+- Fehlerzustände, Datenschutz und Secret-Scan
+- prefers-reduced-motion, Performance und Barrierefreiheit
+
+Führe Build, Syntax- und Funktionsprüfungen sowie Desktop-/Mobile-QA aus. Veröffentliche nur im vereinbarten privaten Ziel. Prüfe danach einmal mit Cache-Busting-URL und anschließend erneut über die kanonische URL.`
+      },
+      {
+        id: &quot;travel-day&quot;,
+        area: &quot;travel&quot;,
+        depth: &quot;quick&quot;,
+        capabilityId: &quot;analyse-beratung&quot;,
+        title: &quot;Tagesplan mit echten Randbedingungen erstellen&quot;,
+        example: &quot;Termine, Wege, Öffnungszeiten und persönliche Prioritäten zu einem realistischen Reisetag zusammenführen.&quot;,
+        outcome: &quot;Ein klarer Tagesablauf mit Zeitpuffern, Alternativen und sichtbaren Annahmen.&quot;,
+        does: &quot;Codex ordnet feste und flexible Punkte, prüft aktuelle Zeiten bei Bedarf und kennzeichnet Konflikte.&quot;,
+        needs: &quot;Ort, Datum, feste Termine, gewünschte Aktivitäten, Mobilität und bevorzugtes Tagesrhythmus.&quot;,
+        guardrail: &quot;Aktuelle Öffnungszeiten und Verfügbarkeit werden geprüft; Buchungen oder Zahlungen erfolgen nicht automatisch.&quot;,
+        prompt: `Erstelle für [Ort] am [Datum] einen realistischen Tagesplan.
+
+Fixe Termine: [Liste].
+Gewünschte Aktivitäten: [Liste].
+Mobilität: [zu Fuß/ÖPNV/Auto].
+Persönliche Prioritäten: [ruhig, früh/spät, Pausen, Essen].
+
+Prüfe aktuelle Öffnungszeiten und Wege, wenn sie für die Planung relevant sind. Baue Zeitpuffer ein, kennzeichne Annahmen und gib für wetter- oder verfügbarkeitsabhängige Punkte jeweils eine Alternative an. Nimm keine Buchung vor.`
+      },
+      {
+        id: &quot;travel-offline&quot;,
+        area: &quot;travel&quot;,
+        depth: &quot;develop&quot;,
+        capabilityId: &quot;webseiten-webapps&quot;,
+        title: &quot;Offline-Reiseplan nutzbar ausarbeiten&quot;,
+        example: &quot;Einen Reiseplan auf schnelle mobile Bedienung, Offline-Verfügbarkeit und robuste lokale Speicherung ausrichten.&quot;,
+        outcome: &quot;Eine klare, mobil lesbare Reiseansicht mit verlässlichen Checklisten, Terminen und Offline-Fallback.&quot;,
+        does: &quot;Codex prüft bestehende PWA-Struktur, verbessert Bedienung und Offline-Logik und erhält alle vorhandenen Funktionen.&quot;,
+        needs: &quot;Quellprojekt, Reisezeitraum, bestehende Termine und gewünschte lokale beziehungsweise private Daten.&quot;,
+        guardrail: &quot;Private Buchungs- und Kontaktlinks bleiben lokal; vorhandene Termine und Zeitzonen werden nicht stillschweigend verändert.&quot;,
+        prompt: `Arbeite den vorhandenen Reiseplan in [Projektordner] für die mobile Nutzung aus.
+
+Erhalte alle bestehenden Termine, Zeitzonen, Simulationen, Checklisten und lokalen Daten. Verbessere:
+- schnelle Lesbarkeit und Bedienung auf iPhone
+- Offline-Fallback und Service-Worker-Verhalten
+- lokale Speicherung und Wiederherstellung
+- klare Tagesstruktur, Status und Checklisten
+- Performance und reduzierte Bewegung
+
+Private Buchungs- oder Kontaktlinks dürfen nicht in eine öffentliche Fassung gelangen. Führe Build, Syntaxprüfung und Mobile-QA bei 375 px und 320 px durch.`
+      },
+      {
+        id: &quot;travel-end-to-end&quot;,
+        area: &quot;travel&quot;,
+        depth: &quot;end-to-end&quot;,
+        capabilityId: &quot;webseiten-webapps&quot;,
+        title: &quot;Reiseplan End-to-End aktualisieren&quot;,
+        example: &quot;Aktuelle Reiseinformationen recherchieren, in die bestehende PWA integrieren und die private Online-Version cache-sicher abnehmen.&quot;,
+        outcome: &quot;Ein vollständiger, aktueller und auf dem iPhone geprüfter privater Reiseplan.&quot;,
+        does: &quot;Codex recherchiert aktuelle Fakten, aktualisiert nur freigegebene Daten, testet Funktionen und prüft die reale Bereitstellung.&quot;,
+        needs: &quot;Reiseziel, Zeitraum, Quellprojekt, freigegebene private Details und Zugang zum vorhandenen Hosting.&quot;,
+        guardrail: &quot;Keine Buchung, Stornierung, Zahlung oder Veröffentlichung privater Reisedaten ohne ausdrückliche Bestätigung.&quot;,
+        prompt: `Aktualisiere den privaten Reiseplan in [Projektordner] für [Ziel und Zeitraum] End-to-End.
+
+1. Prüfe aktuelle Öffnungszeiten, Veranstaltungen, Wege und Wetter nur aus verlässlichen Quellen.
+2. Trenne bestätigte Fakten, Annahmen und offene Entscheidungen.
+3. Integriere die freigegebenen Inhalte in die vorhandene PWA, ohne Funktionen zu entfernen.
+4. Prüfe Termine, Zeitzonen, Checklisten, lokale Speicherung und Offline-Verhalten.
+5. Führe Build, Mobile-QA und Datenschutzscan aus.
+6. Aktualisiere das bestehende private Hosting und prüfe Cache-Busting- sowie kanonische URL.
+
+Keine Buchung oder externe Nachricht ohne meine separate Bestätigung.`
+      },
+      {
+        id: &quot;files-inventory&quot;,
+        area: &quot;files&quot;,
+        depth: &quot;quick&quot;,
+        capabilityId: &quot;dateien-arbeitsbereiche&quot;,
+        title: &quot;Tiefeninventar ohne Änderungen erstellen&quot;,
+        example: &quot;Einen Ordner vollständig bis in tiefe Unterordner erfassen, ohne Dateien zu verschieben oder zu löschen.&quot;,
+        outcome: &quot;Ein strukturiertes Inventar mit Dateitypen, Größen, Tiefen, Schutzgrenzen und auffälligen Bereichen.&quot;,
+        does: &quot;Codex untersucht rekursiv, erkennt Pakete, Symlinks und Cloud-Platzhalter und liefert eine sichere Orientierung.&quot;,
+        needs: &quot;Exakter Zielordner und Hinweise auf aktive Projekte, Cloud-Speicher oder besonders sensible Bereiche.&quot;,
+        guardrail: &quot;Nur lesen und dokumentieren; keine Bewegungen, Downloads von Cloud-Platzhaltern oder Paketveränderungen.&quot;,
+        prompt: `Inventarisiere [exakter Ordner] rekursiv bis in die tiefsten Unterordner, ohne etwas zu verändern.
+
+Erfasse:
+- Anzahl Dateien/Ordner und maximale Tiefe
+- Größen und Dateitypen
+- aktive Projekt-, Paket- und technische Schutzgrenzen
+- Symlinks, ACLs und Cloud-Platzhalter
+- mögliche Dubletten-Kandidaten, aber noch ohne Lösch- oder Verschiebeentscheidung
+
+Gib zuerst die wichtigsten Befunde, dann eine sichere Ordnungsempfehlung. Dokumentiere ausdrücklich, welche Bereiche unangetastet blieben.`
+      },
+      {
+        id: &quot;files-duplicates&quot;,
+        area: &quot;files&quot;,
+        depth: &quot;develop&quot;,
+        capabilityId: &quot;dateien-arbeitsbereiche&quot;,
+        title: &quot;Dubletten beweissicher prüfen&quot;,
+        example: &quot;Verdächtige Datei- und Ordnerduplikate über Hashes, Metadaten und Referenzen vergleichen.&quot;,
+        outcome: &quot;Eine belastbare Keeper-/Kandidatenmatrix mit Beweisen und Rücksicherungsweg – noch ohne Löschung.&quot;,
+        does: &quot;Codex vergleicht SHA-256 beziehungsweise Baumdigests, prüft Pakete und bewertet Herkunft sowie Wiederherstellbarkeit.&quot;,
+        needs: &quot;Zielbereiche, gewünschte Keeper-Logik und vorhandene Backups oder Referenzordner.&quot;,
+        guardrail: &quot;Keine Datei allein wegen gleichen Namens oder ähnlicher Größe löschen; Cloud- und Paketgrenzen respektieren.&quot;,
+        prompt: `Prüfe die Dubletten-Kandidaten in [Ordner A] gegen [Ordner B].
+
+Vorgehen:
+1. Erfasse Namen, Größe, Zeitstempel und Herkunft.
+2. Hash normale Dateien mit SHA-256.
+3. Vergleiche Ordner über reproduzierbare Baumdigests und macOS-Pakete vollständig.
+4. Berücksichtige Symlinks, ACLs und nicht lokal geladene Cloud-Dateien.
+5. Erstelle eine Matrix: Keeper, Kandidat, Beweis, Risiko und Rücksicherung.
+
+Noch nichts löschen oder verschieben. Unbestätigte, unvollständige oder nicht lokal verfügbare Kandidaten bleiben unangetastet.`
+      },
+      {
+        id: &quot;files-organize&quot;,
+        area: &quot;files&quot;,
+        depth: &quot;end-to-end&quot;,
+        capabilityId: &quot;dateien-arbeitsbereiche&quot;,
+        title: &quot;Ablage reversibel neu ordnen&quot;,
+        example: &quot;Eine gewachsene Dateiablage tiefgehend sortieren, ohne aktive Strukturen oder unklare Inhalte zu verlieren.&quot;,
+        outcome: &quot;Eine nachvollziehbare Ordnung mit Bewegungsmanifest, Quarantäne statt Löschung und vollständigem Rollback.&quot;,
+        does: &quot;Codex plant, bewegt nur eindeutig zugeordnete Elemente, verifiziert beide Seiten und dokumentiert jeden Schritt.&quot;,
+        needs: &quot;Freigegebener Zielbereich, gewünschte Taxonomie, Schutzbereiche und ein Ort für Quarantäne beziehungsweise Rücksicherung.&quot;,
+        guardrail: &quot;Keine Löschung; aktive Projekte, Pakete, Cloud-Symlinks und sensible Archive bleiben geschlossene Einheiten.&quot;,
+        prompt: `Ordne [Zielbereich] End-to-End, aber vollständig reversibel.
+
+1. Erstelle zuerst ein Tiefeninventar und erkenne aktive Projekte, Pakete, Cloud-Symlinks, ACLs und Platzhalter.
+2. Leite eine verständliche Taxonomie aus den vorhandenen Arbeitsbereichen ab.
+3. Lege einen Bewegungsplan mit Quelle, Ziel, Begründung und Rückweg vor.
+4. Verschiebe nur eindeutig zugeordnete Elemente.
+5. Lege unklare Löschkandidaten in eine ausdrücklich nicht zu löschende Quarantäne.
+6. Verifiziere jede Bewegung mit Metadaten und, wo sinnvoll, Hashes.
+7. Erstelle Manifest, Rücksicherungsanleitung und Liste unangetasteter Bereiche.
+
+Keine Inhalte löschen.`
+      },
+      {
+        id: &quot;github-status&quot;,
+        area: &quot;github&quot;,
+        depth: &quot;quick&quot;,
+        capabilityId: &quot;git-github&quot;,
+        title: &quot;Repository und Live-Status prüfen&quot;,
+        example: &quot;Lokalen Branch, Remote, letzte Commits und eine veröffentlichte URL zu einem belegten Statusbild zusammenführen.&quot;,
+        outcome: &quot;Ein kompakter Bericht, der lokalen Quellstand, GitHub-Stand und echte Online-Erreichbarkeit sauber trennt.&quot;,
+        does: &quot;Codex prüft Git und GitHub read-only und ruft die Live-URL über HTTPS ab.&quot;,
+        needs: &quot;Lokaler Repository-Pfad oder GitHub-URL sowie die erwartete Live-Adresse.&quot;,
+        guardrail: &quot;Keine Commits, Pushes oder Einstellungen ändern; ein lokaler Build gilt nicht als Online-Nachweis.&quot;,
+        prompt: `Prüfe den aktuellen Status von [lokaler Repository-Pfad oder GitHub-URL], ohne etwas zu verändern.
+
+Berichte getrennt:
+- lokaler Branch, Arbeitsbaum und letzter Commit
+- Remote, Standardbranch und Sichtbarkeit
+- offener PR-/CI-Status, sofern relevant
+- Deployment- oder Pages-Status
+- echter HTTPS-Aufruf von [Live-URL]
+- Abweichungen zwischen lokalem und veröffentlichtem Stand
+
+Belege jede Aussage mit dem passenden Git-, GitHub- oder HTTP-Nachweis.`
+      },
+      {
+        id: &quot;github-pr-ci&quot;,
+        area: &quot;github&quot;,
+        depth: &quot;develop&quot;,
+        capabilityId: &quot;git-github&quot;,
+        title: &quot;PR- und CI-Probleme beheben&quot;,
+        example: &quot;Fehlgeschlagene GitHub-Actions-Checks bis zur klaren Ursache und gezielten Korrektur untersuchen.&quot;,
+        outcome: &quot;Ein minimaler Fix mit lokalem Test, aktualisiertem Branch und nachvollziehbarer PR-Zusammenfassung.&quot;,
+        does: &quot;Codex liest Checks und Logs, reproduziert den Fehler lokal, ändert nur betroffene Dateien und pusht den geprüften Fix.&quot;,
+        needs: &quot;Repository, Branch oder Pull Request und Berechtigung zum Ändern des betroffenen Branches.&quot;,
+        guardrail: &quot;Keine unrelated Änderungen stage’n; keine Sicherheitskontrolle oder fehlende Berechtigung umgehen.&quot;,
+        prompt: `Untersuche die fehlgeschlagenen Checks für [Repository und PR/Branch].
+
+1. Prüfe PR-Metadaten und alle fehlgeschlagenen GitHub-Actions-Checks.
+2. Lies die relevanten Logs und bestimme die erste belastbare Ursache.
+3. Reproduziere den Fehler lokal, wenn möglich.
+4. Setze den kleinsten gezielten Fix um und ergänze den fehlenden Regressionstest.
+5. Führe die relevanten lokalen Checks erneut aus.
+6. Committe und pushe nur die betroffenen Dateien in den bestehenden Branch.
+
+Berichte Ursache, Änderung, Tests und verbleibende Warnungen.`
+      },
+      {
+        id: &quot;github-pages&quot;,
+        area: &quot;github&quot;,
+        depth: &quot;end-to-end&quot;,
+        capabilityId: &quot;git-github&quot;,
+        title: &quot;GitHub Pages sicher aktualisieren&quot;,
+        example: &quot;Eine statische Seite prüfen, committen, auf main veröffentlichen und die echte Pages-Version bis zum identischen Inhalt abnehmen.&quot;,
+        outcome: &quot;Ein öffentliches HTTPS-Deployment mit sauberem Commit, gebautem Pages-Status und überprüfter URL.&quot;,
+        does: &quot;Codex scannt Inhalte, committed mit datenschutzfreundlicher Identität, pusht, beobachtet den Build und vergleicht Live-Datei und Quelle.&quot;,
+        needs: &quot;Lokales Repository, GitHub-Ziel, gewünschte öffentliche Sichtbarkeit und klare Freigabe zum Push auf den Veröffentlichungsbranch.&quot;,
+        guardrail: &quot;Keine privaten Dateien, Zugangsdaten oder lokalen Commit-Adressen veröffentlichen; Live-URL erst nach HTTP- und Inhaltsprüfung bestätigen.&quot;,
+        prompt: `Aktualisiere die GitHub-Pages-Seite im Repository [Pfad/Repository] End-to-End.
+
+1. Prüfe Arbeitsbaum, Remote, Zielbranch und GitHub-Anmeldung.
+2. Scanne alle Veröffentlichungsdateien auf Secrets, private Links und persönliche Daten.
+3. Führe Syntax-, Interaktions-, Desktop- und Mobile-Prüfungen aus.
+4. Stage nur die beabsichtigten Dateien und verwende eine GitHub-noreply-Commit-Adresse.
+5. Committe und pushe auf [Branch].
+6. Beobachte den Pages-Build bis status built.
+7. Rufe die HTTPS-URL ab und vergleiche Hash oder Inhalt mit dem lokalen Stand.
+
+Teile die URL erst mit, wenn Build und echter Online-Aufruf erfolgreich sind.`
+      },
+      {
+        id: &quot;data-pdf&quot;,
+        area: &quot;data&quot;,
+        depth: &quot;quick&quot;,
+        capabilityId: &quot;pdf&quot;,
+        title: &quot;PDFs zur Entscheidungsvorlage verdichten&quot;,
+        example: &quot;Mehrere Unterlagen auf Kernaussagen, Risiken, Widersprüche und offene Entscheidungen prüfen.&quot;,
+        outcome: &quot;Eine kurze Entscheidungsvorlage mit Quellenstellen, offenen Fragen und klarer Empfehlung.&quot;,
+        does: &quot;Codex liest die Dokumente, trennt Fakten und Bewertung und verweist auf konkrete Seiten.&quot;,
+        needs: &quot;Die PDFs, Zielentscheidung, gewünschte Perspektive und bekannte Ausschlusskriterien.&quot;,
+        guardrail: &quot;Keine fehlenden Vertrags-, Rechts- oder Finanzinformationen ergänzen; kritische Punkte zur professionellen Prüfung markieren.&quot;,
+        prompt: `Analysiere die beigefügten PDFs für die Entscheidung [Entscheidung].
+
+Erstelle:
+- eine knappe Zusammenfassung je Dokument
+- belegte Fakten mit Seitenverweis
+- Widersprüche, Risiken und fehlende Informationen
+- eine Vergleichsmatrix der relevanten Optionen
+- offene Fragen vor der Entscheidung
+- eine begründete Empfehlung mit Unsicherheiten
+
+Trenne Dokumentinhalt, deine Schlussfolgerung und meine noch zu bestätigenden Annahmen. Ersetze keine rechtliche, steuerliche oder finanzielle Fachprüfung.`
+      },
+      {
+        id: &quot;data-spreadsheet&quot;,
+        area: &quot;data&quot;,
+        depth: &quot;develop&quot;,
+        capabilityId: &quot;tabellen-excel&quot;,
+        title: &quot;Excel-Datenqualität und Logik prüfen&quot;,
+        example: &quot;Eine gewachsene Tabelle auf Formelfehler, Dubletten, Lücken, Ausreißer und unklare Definitionen untersuchen.&quot;,
+        outcome: &quot;Ein bereinigter, nachvollziehbarer Datenstand mit Prüfprotokoll und klaren Kennzahlendefinitionen.&quot;,
+        does: &quot;Codex profiliert die Daten, prüft Formeln und Beziehungen, korrigiert freigegebene Fehler und validiert das Ergebnis.&quot;,
+        needs: &quot;Arbeitsmappe, Bedeutung der Tabellenblätter, zentrale Kennzahlen und erlaubte Korrekturen.&quot;,
+        guardrail: &quot;Originaldaten bleiben erhalten; unklare Werte werden markiert statt erfunden oder stillschweigend ersetzt.&quot;,
+        prompt: `Prüfe die Arbeitsmappe [Datei] systematisch auf Datenqualität.
+
+1. Inventarisiere Tabellenblätter, Bereiche, Formeln und Abhängigkeiten.
+2. Suche Dubletten, fehlende Werte, Formatbrüche, Ausreißer und inkonsistente Kategorien.
+3. Prüfe zentrale Formeln und Summen gegen unabhängige Berechnungen.
+4. Definiere die wichtigsten Kennzahlen mit Einheit, Zeitraum, Nenner und Ausschlüssen.
+5. Korrigiere nur eindeutig belegte Fehler und erhalte die Originaldaten in einem unveränderten Blatt.
+6. Erstelle ein Prüfprotokoll mit vorher/nachher und offenen Fragen.
+
+Zielentscheidung: [Zweck].`
+      },
+      {
+        id: &quot;data-dashboard&quot;,
+        area: &quot;data&quot;,
+        depth: &quot;end-to-end&quot;,
+        capabilityId: &quot;datenanalyse-dashboard&quot;,
+        title: &quot;Entscheidungsdashboard erstellen&quot;,
+        example: &quot;Aus belastbaren Daten ein ruhiges Dashboard mit KPIs, Treibern, Guardrails und klaren Handlungshinweisen bauen.&quot;,
+        outcome: &quot;Ein validiertes Dashboard, das Status, Veränderung und Ursachen ohne erfundene Daten sichtbar macht.&quot;,
+        does: &quot;Codex prüft Datenqualität, definiert Metriken, analysiert Treiber, baut Visuals und validiert die gesamte Aussagekette.&quot;,
+        needs: &quot;Datenquelle, Geschäftsfrage, Zeitraum, Zielgruppe und bekannte Definitionen beziehungsweise Ausschlüsse.&quot;,
+        guardrail: &quot;Keine Annahme als Messwert darstellen; Quellen, Berechnung und Unsicherheit bleiben sichtbar.&quot;,
+        prompt: `Erstelle aus [Datenquelle] ein belastbares Entscheidungsdashboard für [Geschäftsfrage].
+
+Arbeite End-to-End:
+1. Prüfe Datenqualität, Vollständigkeit, Grain und Zeitabdeckung.
+2. Definiere KPIs, Treiber und Guardrails mit exakten Formeln.
+3. Analysiere Status, Veränderung und wahrscheinliche Ursachen.
+4. Wähle nur Visualisierungen, die eine wichtige Beziehung verständlicher machen.
+5. Zeige Quellen, Methodik, Filter, Ausschlüsse und Unsicherheiten.
+6. Validiere Berechnungen und Aussagen vor der Veröffentlichung.
+
+Zielgruppe: [Zielgruppe].
+Zeitraum: [Zeitraum].
+Gewünschte Entscheidung: [Entscheidung].`
+      },
+      {
+        id: &quot;knowledge-next-steps&quot;,
+        area: &quot;knowledge&quot;,
+        depth: &quot;quick&quot;,
+        capabilityId: &quot;codex-aufgaben&quot;,
+        title: &quot;Nächste Schritte ohne Umbau klären&quot;,
+        example: &quot;Bei mehreren Projekten zuerst die korrekte Zuordnung und den echten Status feststellen, bevor etwas verändert wird.&quot;,
+        outcome: &quot;Eine konkrete Prioritätenfolge mit Abhängigkeiten, offenen Entscheidungen und dem kleinsten sinnvollen nächsten Schritt.&quot;,
+        does: &quot;Codex prüft Projektpfad, Quellen und Status und verändert zunächst nichts.&quot;,
+        needs: &quot;Aktueller Arbeitsordner, Projektname und die Frage, welches Ergebnis als Nächstes erreicht werden soll.&quot;,
+        guardrail: &quot;Keine große Annahme, kein Redesign und keine Veröffentlichung, bevor Quelle und Ziel eindeutig sind.&quot;,
+        prompt: `Kläre die nächsten Schritte für [Projekt], ohne schon etwas umzubauen.
+
+1. Prüfe zuerst, ob der aktuelle Arbeitsordner wirklich zum Projekt gehört.
+2. Identifiziere kanonische Quelle, ältere Varianten und aktuelle Nachweise.
+3. Trenne fertig, teilweise, Konzept, blockiert und nicht verifiziert.
+4. Nenne Entscheidungen, Abhängigkeiten und Risiken.
+5. Gib eine konkrete Prioritätenfolge mit dem kleinsten sicheren nächsten Schritt.
+
+Ändere keine Dateien, Veröffentlichungen oder externen Systeme.`
+      },
+      {
+        id: &quot;knowledge-notion&quot;,
+        area: &quot;knowledge&quot;,
+        depth: &quot;develop&quot;,
+        capabilityId: &quot;notion&quot;,
+        title: &quot;Notion-Briefing belastbar aktualisieren&quot;,
+        example: &quot;Projektstand, Entscheidungen, Risiken und nächste Arbeitspakete aus mehreren Quellen in einer verlässlichen Wissensseite zusammenführen.&quot;,
+        outcome: &quot;Ein strukturiertes Briefing mit Quellenlage, Definition of Done, Risikoregister und klaren Aufgaben.&quot;,
+        does: &quot;Codex recherchiert verbundene Notion-Seiten und freigegebene Dateien und aktualisiert die Zielseite gezielt.&quot;,
+        needs: &quot;Zielseite oder Datenbank, relevante Quellen und klare Vorgabe, welche Abschnitte verändert werden dürfen.&quot;,
+        guardrail: &quot;Keine veraltete Erinnerung als aktuellen Live-Status ausgeben; keine privaten Inhalte breiter teilen als freigegeben.&quot;,
+        prompt: `Aktualisiere das Notion-Briefing [Seite] für [Projekt].
+
+Nutze die freigegebenen Quellen [Quellen] und strukturiere:
+- Ziel und aktueller Stand
+- bestätigte Fakten mit Herkunft und Datum
+- Annahmen und offene Fragen
+- Entscheidungen und Begründungen
+- Risiken und Gegenmaßnahmen
+- Definition of Done
+- priorisierte Arbeitspakete mit Verantwortlichkeit und Abhängigkeiten
+
+Erhalte vorhandene Struktur, sofern sie trägt. Markiere veraltete oder nicht aktuell verifizierte Angaben sichtbar. Veröffentliche oder teile nichts zusätzlich.`
+      },
+      {
+        id: &quot;knowledge-automation&quot;,
+        area: &quot;knowledge&quot;,
+        depth: &quot;end-to-end&quot;,
+        capabilityId: &quot;automationen&quot;,
+        title: &quot;Wöchentlichen Projektmonitor einrichten&quot;,
+        example: &quot;Repository-, Build-, Deployment- und Aufgabenstatus regelmäßig prüfen und als kompakten Bericht in Codex zurückmelden.&quot;,
+        outcome: &quot;Eine wiederkehrende Automation mit klarer Frequenz, Quellen, Warnschwellen und sicherer Ergebnisdarstellung.&quot;,
+        does: &quot;Codex definiert den Monitor, richtet ihn ein und prüft einen ersten Lauf innerhalb der verfügbaren Berechtigungen.&quot;,
+        needs: &quot;Projektordner, gewünschter Wochentag, relevante Quellen und Kriterien für Erfolg, Warnung und Handlungsbedarf.&quot;,
+        guardrail: &quot;Keine automatischen Pushes, Nachrichten, Käufe, Löschungen oder Produktionsänderungen ohne separate Autorisierung.&quot;,
+        prompt: `Richte für [Projekt] einen wöchentlichen Statusmonitor ein.
+
+Zeitpunkt: [Wochentag und Uhrzeit, Zeitzone].
+Prüfquellen: [Repository, Build, Deployment, Aufgabenliste, Dokumentation].
+
+Der Bericht soll enthalten:
+- Änderungen seit dem letzten Lauf
+- Build-/Test-/Deploymentstatus
+- neue Fehler oder Warnungen
+- offene Blocker und veraltete Nachweise
+- drei priorisierte nächste Schritte
+
+Definiere klare Schwellen für OK, Beobachten und Handlungsbedarf. Die Automation darf nur lesen und berichten; keine Commits, Pushes, Nachrichten, Löschungen oder Produktionsänderungen ohne meine ausdrückliche Freigabe.`
+      }
+    ];
+
     const categorySelect = root.querySelector(&quot;#cap-category-select&quot;);
     const itemSelect = root.querySelector(&quot;#cap-item-select&quot;);
     const positionLabel = root.querySelector(&quot;#cap-position&quot;);
@@ -1718,10 +2533,33 @@ html&gt;body{padding:0}&lt;/style&gt;
     const orbitMarker = root.querySelector(&quot;#cap-orbit-marker&quot;);
     const icon = root.querySelector(&quot;#cap-icon&quot;);
     const detailContent = root.querySelector(&quot;#cap-detail-content&quot;);
+    const practiceAreaSelect = root.querySelector(&quot;#practice-area-select&quot;);
+    const practiceDepthSelect = root.querySelector(&quot;#practice-depth-select&quot;);
+    const practiceTiles = root.querySelector(&quot;#practice-tiles&quot;);
+    const practiceFilterCount = root.querySelector(&quot;#practice-filter-count&quot;);
+    const practiceTotalCount = root.querySelector(&quot;#practice-total-count&quot;);
+    const practiceDetail = root.querySelector(&quot;#practice-detail&quot;);
+    const practiceDepth = root.querySelector(&quot;#practice-depth&quot;);
+    const practiceCapability = root.querySelector(&quot;#practice-capability&quot;);
+    const practiceAreaLabel = root.querySelector(&quot;#practice-area-label&quot;);
+    const practiceTitle = root.querySelector(&quot;#practice-title&quot;);
+    const practiceExample = root.querySelector(&quot;#practice-example&quot;);
+    const practiceOutcome = root.querySelector(&quot;#practice-outcome&quot;);
+    const practiceDoes = root.querySelector(&quot;#practice-does&quot;);
+    const practiceNeeds = root.querySelector(&quot;#practice-needs&quot;);
+    const practiceGuardrail = root.querySelector(&quot;#practice-guardrail&quot;);
+    const practicePrompt = root.querySelector(&quot;#practice-prompt&quot;);
+    const copyPracticePrompt = root.querySelector(&quot;#copy-practice-prompt&quot;);
+    const copyPracticeLabel = root.querySelector(&quot;#copy-practice-label&quot;);
+    const copyPracticeStatus = root.querySelector(&quot;#copy-practice-status&quot;);
     const allItems = categories.flatMap((category) =&gt; category.items);
     const totalItems = allItems.length;
     let activeCategoryId = categories[0].id;
     let activeItemId = categories[0].items[0].id;
+    let activePracticeAreaId = practiceAreas[0].id;
+    let activePracticeDepth = &quot;all&quot;;
+    let activePracticeId = practiceExamples[0].id;
+    let copyStatusTimer;
 
     function getActiveCategory() {
       return categories.find((category) =&gt; category.id === activeCategoryId) || categories[0];
@@ -1773,6 +2611,116 @@ html&gt;body{padding:0}&lt;/style&gt;
       });
       categoryHeading.textContent = category.label;
       categoryCount.textContent = `${category.items.length} ${category.items.length === 1 ? &quot;Bereich&quot; : &quot;Bereiche&quot;}`;
+    }
+
+    function populatePracticeAreas() {
+      const allOption = document.createElement(&quot;option&quot;);
+      allOption.value = &quot;all&quot;;
+      allOption.textContent = `Alle Anwendungsbereiche (${practiceExamples.length})`;
+      practiceAreaSelect.appendChild(allOption);
+
+      practiceAreas.forEach((area) =&gt; {
+        const count = practiceExamples.filter((example) =&gt; example.area === area.id).length;
+        const option = document.createElement(&quot;option&quot;);
+        option.value = area.id;
+        option.textContent = `${area.label} (${count})`;
+        practiceAreaSelect.appendChild(option);
+      });
+
+      practiceAreaSelect.value = activePracticeAreaId;
+      practiceDepthSelect.value = activePracticeDepth;
+    }
+
+    function getFilteredPractices() {
+      return practiceExamples.filter((example) =&gt; {
+        const areaMatches = activePracticeAreaId === &quot;all&quot; || example.area === activePracticeAreaId;
+        const depthMatches = activePracticeDepth === &quot;all&quot; || example.depth === activePracticeDepth;
+        return areaMatches &amp;&amp; depthMatches;
+      });
+    }
+
+    function getPracticeAreaLabel(areaId) {
+      return practiceAreas.find((area) =&gt; area.id === areaId)?.label || &quot;Anwendungsbereich&quot;;
+    }
+
+    function renderPracticeTiles(filteredExamples) {
+      practiceTiles.replaceChildren();
+
+      filteredExamples.forEach((example) =&gt; {
+        const button = document.createElement(&quot;button&quot;);
+        button.type = &quot;button&quot;;
+        button.className = &quot;btn viz-tile&quot;;
+        button.textContent = example.title;
+        button.setAttribute(
+          &quot;aria-label&quot;,
+          `${example.title}, ${depthLabels[example.depth]}, ${getPracticeAreaLabel(example.area)}`
+        );
+        button.setAttribute(&quot;aria-pressed&quot;, String(example.id === activePracticeId));
+        button.addEventListener(&quot;click&quot;, () =&gt; {
+          activePracticeId = example.id;
+          renderPractice();
+        });
+        practiceTiles.appendChild(button);
+      });
+    }
+
+    function resetCopyFeedback() {
+      window.clearTimeout(copyStatusTimer);
+      copyPracticeLabel.textContent = &quot;Prompt kopieren&quot;;
+      copyPracticeStatus.textContent = &quot;&quot;;
+    }
+
+    function renderPractice() {
+      const filteredExamples = getFilteredPractices();
+      const activeStillVisible = filteredExamples.some((example) =&gt; example.id === activePracticeId);
+      if (!activeStillVisible &amp;&amp; filteredExamples.length) {
+        activePracticeId = filteredExamples[0].id;
+      }
+
+      const example = filteredExamples.find((entry) =&gt; entry.id === activePracticeId) || practiceExamples[0];
+      const capability = allItems.find((item) =&gt; item.id === example.capabilityId);
+
+      practiceDepth.textContent = depthLabels[example.depth];
+      practiceCapability.textContent = capability?.title || &quot;Codex-Fähigkeit&quot;;
+      practiceAreaLabel.textContent = getPracticeAreaLabel(example.area);
+      practiceTitle.textContent = example.title;
+      practiceExample.textContent = example.example;
+      practiceOutcome.textContent = example.outcome;
+      practiceDoes.textContent = example.does;
+      practiceNeeds.textContent = example.needs;
+      practiceGuardrail.textContent = example.guardrail;
+      practicePrompt.value = example.prompt;
+      practiceFilterCount.textContent = `${filteredExamples.length} ${filteredExamples.length === 1 ? &quot;passendes Beispiel&quot; : &quot;passende Beispiele&quot;}`;
+      practiceTotalCount.textContent = `${practiceExamples.length} Beispiele · ${practiceAreas.length} Anwendungsbereiche`;
+
+      renderPracticeTiles(filteredExamples);
+      resetCopyFeedback();
+      restartAnimation(practiceDetail, &quot;is-changing&quot;);
+    }
+
+    function fallbackCopyPrompt() {
+      practicePrompt.focus();
+      practicePrompt.select();
+      const copied = typeof document.execCommand === &quot;function&quot; &amp;&amp; document.execCommand(&quot;copy&quot;);
+      practicePrompt.setSelectionRange(0, 0);
+      practicePrompt.scrollTop = 0;
+      copyPracticePrompt.focus();
+      return copied;
+    }
+
+    function copyActivePrompt() {
+      const copied = fallbackCopyPrompt();
+
+      window.clearTimeout(copyStatusTimer);
+      copyPracticeLabel.textContent = copied ? &quot;Kopiert&quot; : &quot;Bitte manuell kopieren&quot;;
+      copyPracticeStatus.textContent = copied
+        ? &quot;Die Aufforderung liegt in der Zwischenablage.&quot;
+        : &quot;Die Zwischenablage ist hier nicht freigegeben.&quot;;
+
+      copyStatusTimer = window.setTimeout(() =&gt; {
+        copyPracticeLabel.textContent = &quot;Prompt kopieren&quot;;
+        copyPracticeStatus.textContent = &quot;&quot;;
+      }, 2600);
     }
 
     function restartAnimation(element, className) {
@@ -1834,9 +2782,27 @@ html&gt;body{padding:0}&lt;/style&gt;
       render();
     });
 
+    practiceAreaSelect.addEventListener(&quot;change&quot;, () =&gt; {
+      activePracticeAreaId = practiceAreaSelect.value;
+      const firstMatch = getFilteredPractices()[0];
+      if (firstMatch) activePracticeId = firstMatch.id;
+      renderPractice();
+    });
+
+    practiceDepthSelect.addEventListener(&quot;change&quot;, () =&gt; {
+      activePracticeDepth = practiceDepthSelect.value;
+      const firstMatch = getFilteredPractices()[0];
+      if (firstMatch) activePracticeId = firstMatch.id;
+      renderPractice();
+    });
+
+    copyPracticePrompt.addEventListener(&quot;click&quot;, copyActivePrompt);
+
     populateCategories();
     populateItems();
+    populatePracticeAreas();
     render();
+    renderPractice();
   })();
 &lt;/script&gt;
 
