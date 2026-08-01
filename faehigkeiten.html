@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="37 Codex-Fähigkeiten in neun Kategorien interaktiv erkunden.">
+  <meta name="theme-color" content="#102235">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self'">
+  <title>Fähigkeiten – Olafs Codex-Navigator</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="capabilities">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="index.html" aria-label="Olafs Codex-Navigator – Startseite">
+        <span class="brand__mark" aria-hidden="true">OC</span>
+        <span class="brand__text"><strong>Olafs Codex-Navigator</strong><small>Fähigkeiten &amp; Praxis</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <a href="index.html">Start</a>
+        <a href="faehigkeiten.html" aria-current="page">Fähigkeiten</a>
+        <a href="praxis.html">Praxisaufträge</a>
+        <a href="bereiche.html">Anwendungsbereiche</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary>Menü</summary>
+        <nav class="mobile-menu__panel" aria-label="Mobile Hauptnavigation">
+          <a href="index.html">Start</a>
+          <a href="faehigkeiten.html" aria-current="page">Fähigkeiten</a>
+          <a href="praxis.html">Praxisaufträge</a>
+          <a href="bereiche.html">Anwendungsbereiche</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+    <section class="page-hero page-hero--compact">
+      <div class="shell page-hero__grid">
+        <div>
+          <p class="eyebrow">01 · Fähigkeiten</p>
+          <h1>Was Codex für dich übernehmen kann</h1>
+          <p class="hero-lead">Wähle erst eine Kategorie und dann eine Fähigkeit. Jede Detailansicht zeigt konkrete Aufgaben, den Einsatzrahmen und passende Praxisaufträge.</p>
+        </div>
+        <aside class="hero-aside" aria-label="Umfang">
+          <p class="hero-aside__label">Vollständige Übersicht</p>
+          <p><span data-count="capabilities">37</span> Fähigkeiten in <span data-count="categories">9</span> Kategorien – ohne gekürzte Inhalte aus der bisherigen Komplettansicht.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="shell">
+        <div class="control-panel control-panel--two" aria-label="Fähigkeit auswählen">
+          <div class="field">
+            <label for="category-select">Kategorie</label>
+            <select id="category-select"></select>
+          </div>
+          <div class="field">
+            <label for="ability-select">Fähigkeit</label>
+            <select id="ability-select"></select>
+          </div>
+        </div>
+
+        <div class="capability-layout">
+          <aside class="index-panel" aria-label="Kategorien">
+            <div class="index-panel__heading"><h2>Kategorien</h2><span><span data-count="categories">9</span> Rubriken</span></div>
+            <ol class="category-index" id="category-index"></ol>
+          </aside>
+
+          <article class="detail-panel" id="capability-detail" aria-live="polite">
+            <div class="detail-topline">
+              <span class="detail-sequence" id="detail-sequence">01 / 03</span>
+              <span class="status-pill" id="detail-status">Direkt nutzbar</span>
+            </div>
+            <div class="detail-title-row">
+              <span class="detail-icon" id="detail-icon" aria-hidden="true">◎</span>
+              <div>
+                <span class="category-pill" id="detail-category">Kategorie</span>
+                <h2 id="detail-title">Fähigkeit</h2>
+                <p class="detail-summary" id="detail-summary"></p>
+              </div>
+            </div>
+            <ol class="action-list" id="detail-actions"></ol>
+            <div class="boundary"><strong>Wichtig:</strong> <span id="detail-boundary"></span></div>
+            <p class="related-link"><a class="text-link" id="detail-related-link" href="praxis.html">Passende Praxisbeispiele öffnen</a></p>
+          </article>
+        </div>
+
+        <div class="section-heading cap-heading-spaced">
+          <div><p class="eyebrow">Goldrahmen-Übersicht</p><h2 id="category-tile-heading">Kategorie im Überblick</h2></div>
+          <p>Jede Fähigkeit bleibt zusätzlich als eigenständiges Kästchen sichtbar. Ein Klick öffnet die vollständige Detailansicht.</p>
+        </div>
+        <div class="capability-tiles" id="capability-tiles"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="shell app-footer__inner">
+      <p>Alle Inhalte bleiben lokal im Browser. Der Navigator ordnet Fähigkeiten ein, führt aber keine externe Wirkung ohne deine Freigabe aus.</p>
+      <a href="komplettansicht.html">Bisherige Komplettansicht</a>
+    </div>
+  </footer>
+  <noscript><p class="noscript">Für Auswahl und Detailansichten wird JavaScript benötigt.</p></noscript>
+</body>
+</html>

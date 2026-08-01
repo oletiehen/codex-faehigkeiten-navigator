@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="24 sofort nutzbare Codex-Praxisaufträge nach Bereich, Arbeitstiefe und Fähigkeit filtern.">
+  <meta name="theme-color" content="#102235">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self'">
+  <title>Praxisaufträge – Olafs Codex-Navigator</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="practice">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="index.html" aria-label="Olafs Codex-Navigator – Startseite">
+        <span class="brand__mark" aria-hidden="true">OC</span>
+        <span class="brand__text"><strong>Olafs Codex-Navigator</strong><small>Fähigkeiten &amp; Praxis</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <a href="index.html">Start</a>
+        <a href="faehigkeiten.html">Fähigkeiten</a>
+        <a href="praxis.html" aria-current="page">Praxisaufträge</a>
+        <a href="bereiche.html">Anwendungsbereiche</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary>Menü</summary>
+        <nav class="mobile-menu__panel" aria-label="Mobile Hauptnavigation">
+          <a href="index.html">Start</a>
+          <a href="faehigkeiten.html">Fähigkeiten</a>
+          <a href="praxis.html" aria-current="page">Praxisaufträge</a>
+          <a href="bereiche.html">Anwendungsbereiche</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+    <section class="page-hero page-hero--compact">
+      <div class="shell page-hero__grid">
+        <div>
+          <p class="eyebrow">02 · Praxis-Aggregator</p>
+          <h1>Vom Beispiel zum sofort nutzbaren Auftrag</h1>
+          <p class="hero-lead">Filtere nach deinem Bereich, der gewünschten Arbeitstiefe oder einer konkreten Fähigkeit. Jeder Auftrag enthält Ergebnis, Kontext, Abnahmegrenze und einen kopierbaren Prompt.</p>
+        </div>
+        <aside class="hero-aside" aria-label="Umfang">
+          <p class="hero-aside__label">Persönlich zugeschnitten</p>
+          <p><span data-count="examples">24</span> Beispiele aus <span data-count="areas">8</span> Anwendungsbereichen – von „schnell klären“ bis zur End-to-End-Begleitung.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="shell">
+        <div class="control-panel" aria-label="Praxisaufträge filtern">
+          <div class="field">
+            <label for="practice-area">Anwendungsbereich</label>
+            <select id="practice-area"></select>
+          </div>
+          <div class="field">
+            <label for="practice-depth">Arbeitstiefe</label>
+            <select id="practice-depth"></select>
+          </div>
+          <div class="field">
+            <label for="practice-capability">Zugeordnete Fähigkeit</label>
+            <select id="practice-capability"></select>
+          </div>
+          <div class="field">
+            <label for="practice-search">Suche</label>
+            <input id="practice-search" type="search" placeholder="z. B. Safari, Website, GitHub">
+          </div>
+          <div class="field field--action">
+            <button class="button button--ghost" type="button" id="practice-reset">Filter zurücksetzen</button>
+          </div>
+        </div>
+
+        <div class="practice-layout">
+          <aside class="results-panel" aria-label="Gefilterte Praxisaufträge">
+            <div class="results-panel__heading"><h2>Passende Aufträge</h2><span id="practice-result-count">24 von 24</span></div>
+            <div class="result-list" id="practice-results"></div>
+          </aside>
+
+          <article class="detail-panel" id="practice-detail" aria-live="polite">
+            <div class="practice-meta">
+              <span class="category-pill" id="practice-area-pill">Anwendungsbereich</span>
+              <span class="depth-pill" id="practice-depth-pill">Arbeitstiefe</span>
+              <span class="status-pill" id="practice-capability-pill">Fähigkeit</span>
+            </div>
+            <h2 id="practice-title">Praxisauftrag</h2>
+            <div class="practice-example"><strong>Konkretes Beispiel</strong><p id="practice-example"></p></div>
+            <div class="rubric-grid">
+              <section class="gold-box"><span class="gold-box__label">Gewünschtes Ergebnis</span><p id="practice-outcome"></p></section>
+              <section class="gold-box"><span class="gold-box__label">Codex übernimmt</span><p id="practice-does"></p></section>
+              <section class="gold-box"><span class="gold-box__label">Benötigter Kontext</span><p id="practice-needs"></p></section>
+              <section class="gold-box"><span class="gold-box__label">Freigabe &amp; Abnahme</span><p id="practice-guardrail"></p></section>
+            </div>
+            <p class="related-link"><a class="text-link" id="practice-capability-link" href="faehigkeiten.html">Zugeordnete Fähigkeit öffnen</a></p>
+            <div class="prompt-panel">
+              <div class="prompt-panel__head">
+                <label for="practice-prompt">Sofort-Prompt für Codex</label>
+                <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+              </div>
+              <textarea class="prompt-text" id="practice-prompt" readonly></textarea>
+              <div class="prompt-actions"><button class="button button--gold" type="button" id="copy-prompt">Prompt kopieren</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="shell app-footer__inner">
+      <p>Die eingegebenen Suchbegriffe und ausgewählten Filter bleiben im Browser. Es werden keine Formulardaten übertragen.</p>
+      <a href="komplettansicht.html">Bisherige Komplettansicht</a>
+    </div>
+  </footer>
+  <noscript><p class="noscript">Für Filter, Detailansichten und die Kopierfunktion wird JavaScript benötigt.</p></noscript>
+</body>
+</html>
