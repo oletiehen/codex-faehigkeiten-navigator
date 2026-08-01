@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Interaktiver Codex-Fähigkeiten- und Praxis-Aggregator mit 37 Fähigkeiten und 24 sofort nutzbaren Beispielen.">
+<meta name="description" content="Interaktiver Codex-Fähigkeiten- und Praxis-Navigator im Navy-Gold-Elfenbein-Design mit 37 Fähigkeiten und 24 sofort nutzbaren Beispielen.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Codex – Fähigkeiten- und Praxis-Aggregator</title>
+<title>Codex – Fähigkeiten- und Praxis-Navigator</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 </head>
 <body>
-<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Codex – Fähigkeiten- und Praxis-Aggregator" srcdoc="&lt;!doctype html&gt;
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Codex – Fähigkeiten- und Praxis-Navigator" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;de&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
-&lt;title&gt;Codex – Fähigkeiten- und Praxis-Aggregator&lt;/title&gt;
+&lt;title&gt;Codex – Fähigkeiten- und Praxis-Navigator&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
   background-color: var(
@@ -34,7 +34,7 @@
     --color-text-primary,
     light-dark(rgb(26 28 31), rgb(255 255 255))
   );
-  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
   --card-foreground: var(
     --color-text-primary,
     light-dark(rgb(26 28 31), rgb(255 255 255))
@@ -867,6 +867,16 @@ svg {
   width: 100%;
 }
 
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: 16px !important;
+  height: 16px !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
 .text-warning,
 .text-destructive {
   color: var(--destructive);
@@ -876,7 +886,43 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;div id=&quot;codex-capability-dashboard&quot;&gt;
-  &lt;div class=&quot;viz-controls&quot; aria-label=&quot;Fähigkeiten auswählen&quot;&gt;
+  &lt;header class=&quot;cap-editorial-hero&quot;&gt;
+    &lt;div class=&quot;cap-hero-copy&quot;&gt;
+      &lt;span class=&quot;cap-editorial-kicker&quot;&gt;Olafs Codex-Navigator&lt;/span&gt;
+      &lt;span class=&quot;cap-gold-line&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;h1&gt;Fähigkeiten finden. Aufgaben direkt anwenden.&lt;/h1&gt;
+      &lt;p&gt;Wähle eine Kategorie, öffne die passende Fähigkeit und übernimm einen fertigen Praxisauftrag – klar getrennt nach Ergebnis, benötigtem Kontext und Freigabe.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;dl class=&quot;cap-hero-metrics&quot; aria-label=&quot;Umfang des Navigators&quot;&gt;
+      &lt;div&gt;
+        &lt;dt&gt;37&lt;/dt&gt;
+        &lt;dd&gt;Fähigkeiten&lt;/dd&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;dt&gt;9&lt;/dt&gt;
+        &lt;dd&gt;Kategorien&lt;/dd&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;dt&gt;24&lt;/dt&gt;
+        &lt;dd&gt;Praxisaufträge&lt;/dd&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;dt&gt;8&lt;/dt&gt;
+        &lt;dd&gt;Anwendungsbereiche&lt;/dd&gt;
+      &lt;/div&gt;
+    &lt;/dl&gt;
+  &lt;/header&gt;
+
+  &lt;section class=&quot;cap-discovery-section&quot; aria-labelledby=&quot;cap-discovery-heading&quot;&gt;
+    &lt;div class=&quot;cap-section-intro&quot;&gt;
+      &lt;span class=&quot;cap-editorial-kicker&quot;&gt;01 · Fähigkeiten&lt;/span&gt;
+      &lt;span class=&quot;cap-gold-line&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;h2 id=&quot;cap-discovery-heading&quot;&gt;Was Codex für dich übernehmen kann&lt;/h2&gt;
+      &lt;p&gt;Nutze die Dropdowns für eine gezielte Auswahl oder öffne eine der viereckigen Goldrahmen-Karten direkt.&lt;/p&gt;
+    &lt;/div&gt;
+
+  &lt;div class=&quot;viz-controls cap-control-panel&quot; aria-label=&quot;Fähigkeiten auswählen&quot;&gt;
     &lt;label class=&quot;form-label&quot; for=&quot;cap-category-select&quot;&gt;
       Kategorie
       &lt;select class=&quot;form-select&quot; id=&quot;cap-category-select&quot;&gt;&lt;/select&gt;
@@ -936,16 +982,17 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;/div&gt;
     &lt;div class=&quot;viz-grid&quot; id=&quot;cap-tiles&quot;&gt;&lt;/div&gt;
   &lt;/section&gt;
+  &lt;/section&gt;
 
   &lt;section class=&quot;cap-practice-section&quot; aria-labelledby=&quot;practice-heading&quot;&gt;
     &lt;div class=&quot;cap-practice-intro&quot;&gt;
-      &lt;span class=&quot;cap-editorial-kicker&quot;&gt;Praxis-Aggregator&lt;/span&gt;
+      &lt;span class=&quot;cap-editorial-kicker&quot;&gt;02 · Praxis-Aggregator&lt;/span&gt;
       &lt;span class=&quot;cap-gold-line&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
-      &lt;h2 id=&quot;practice-heading&quot;&gt;Sofort nutzbare Codex-Aufträge&lt;/h2&gt;
-      &lt;p&gt;Öffentlich sichere Beispiele aus deinen bisherigen Themenfeldern – mit Ergebnis, benötigtem Kontext, Abnahme und kopierbarer Aufforderung.&lt;/p&gt;
+      &lt;h2 id=&quot;practice-heading&quot;&gt;Aus Fähigkeit wird ein konkreter Auftrag&lt;/h2&gt;
+      &lt;p&gt;Öffentlich sichere Beispiele aus deinen bisherigen Themenfeldern – als Goldrahmen-Karten mit Ergebnis, benötigtem Kontext, Abnahme und kopierbarer Aufforderung.&lt;/p&gt;
     &lt;/div&gt;
 
-    &lt;div class=&quot;viz-controls&quot; aria-label=&quot;Praxisbeispiele filtern&quot;&gt;
+    &lt;div class=&quot;viz-controls cap-control-panel&quot; aria-label=&quot;Praxisbeispiele filtern&quot;&gt;
       &lt;label class=&quot;form-label&quot; for=&quot;practice-area-select&quot;&gt;
         Anwendungsbereich
         &lt;select class=&quot;form-select&quot; id=&quot;practice-area-select&quot;&gt;&lt;/select&gt;
@@ -1028,6 +1075,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     --olaf-navy: #17324d;
     --olaf-deep-navy: #102235;
     --olaf-gold: #c8a45d;
+    --olaf-gold-soft: light-dark(rgba(200, 164, 93, 0.12), rgba(200, 164, 93, 0.1));
     --olaf-line: light-dark(rgba(23, 50, 77, 0.16), rgba(247, 242, 234, 0.16));
     --olaf-gold-line: rgba(200, 164, 93, 0.42);
     --background: var(--olaf-ivory);
@@ -1047,9 +1095,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     box-sizing: border-box;
     display: grid;
     width: 100%;
-    gap: 1rem;
+    gap: clamp(1.5rem, 3vw, 2.75rem);
     color: var(--foreground);
-    padding: clamp(1rem, 2.8vw, 2rem);
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 3rem);
     border-top: 1px solid var(--olaf-gold-line);
     background:
       radial-gradient(circle at 12% 4%, color-mix(in srgb, var(--olaf-gold) 14%, transparent), transparent 22rem),
@@ -1061,6 +1110,17 @@ html&gt;body{padding:0}&lt;/style&gt;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
   }
 
+  #codex-capability-dashboard,
+  #codex-capability-dashboard * {
+    box-sizing: border-box;
+  }
+
+  #codex-capability-dashboard &gt; * {
+    width: min(74rem, 100%);
+    margin-inline: auto;
+  }
+
+  #codex-capability-dashboard h1,
   #codex-capability-dashboard h2,
   #codex-capability-dashboard h3 {
     color: var(--foreground);
@@ -1068,11 +1128,118 @@ html&gt;body{padding:0}&lt;/style&gt;
     font-weight: 500;
   }
 
+  #codex-capability-dashboard .cap-editorial-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: end;
+    overflow: hidden;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    border: 1px solid rgba(200, 164, 93, 0.48);
+    color: #f7f2ea;
+    background:
+      linear-gradient(90deg, rgba(200, 164, 93, 0.72), transparent 38%) 0 0 / 100% 1px no-repeat,
+      radial-gradient(circle at 88% 8%, rgba(200, 164, 93, 0.2), transparent 15rem),
+      radial-gradient(circle at 8% 94%, rgba(247, 242, 234, 0.08), transparent 16rem),
+      linear-gradient(150deg, #0d0d0f 0%, #102235 58%, #17324d 100%);
+    box-shadow: 0 1.4rem 3.8rem rgba(13, 13, 15, 0.14);
+  }
+
+  #codex-capability-dashboard .cap-editorial-hero::before,
+  #codex-capability-dashboard .cap-editorial-hero::after {
+    content: &quot;&quot;;
+    position: absolute;
+    left: clamp(1.5rem, 4vw, 3.25rem);
+    right: clamp(1.5rem, 4vw, 3.25rem);
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(200, 164, 93, 0.88), transparent);
+  }
+
+  #codex-capability-dashboard .cap-editorial-hero::before {
+    top: 1rem;
+  }
+
+  #codex-capability-dashboard .cap-editorial-hero::after {
+    bottom: 1rem;
+    opacity: 0.46;
+  }
+
+  #codex-capability-dashboard .cap-hero-copy {
+    display: grid;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+
+  #codex-capability-dashboard .cap-editorial-hero h1,
+  #codex-capability-dashboard .cap-editorial-hero p {
+    margin: 0;
+    color: #f7f2ea;
+  }
+
+  #codex-capability-dashboard .cap-editorial-hero h1 {
+    max-width: 15ch;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  #codex-capability-dashboard .cap-editorial-hero p {
+    max-width: 48rem;
+    color: rgba(247, 242, 234, 0.76);
+  }
+
+  #codex-capability-dashboard .cap-hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  #codex-capability-dashboard .cap-hero-metrics &gt; div {
+    display: grid;
+    align-content: center;
+    min-height: 7rem;
+    padding: 1rem;
+    border: 1px solid rgba(200, 164, 93, 0.68);
+    background: rgba(247, 242, 234, 0.045);
+  }
+
+  #codex-capability-dashboard .cap-hero-metrics dt {
+    color: var(--olaf-gold);
+    font-family: Georgia, &quot;Times New Roman&quot;, serif;
+    font-size: 2rem;
+    font-weight: 500;
+  }
+
+  #codex-capability-dashboard .cap-hero-metrics dd {
+    margin: 0.15rem 0 0;
+    color: rgba(247, 242, 234, 0.76);
+  }
+
+  #codex-capability-dashboard .cap-discovery-section,
+  #codex-capability-dashboard .cap-practice-section {
+    display: grid;
+    gap: 1rem;
+  }
+
+  #codex-capability-dashboard .cap-section-intro {
+    display: grid;
+    max-width: 54rem;
+    gap: 0.55rem;
+  }
+
+  #codex-capability-dashboard .cap-section-intro h2,
+  #codex-capability-dashboard .cap-section-intro p {
+    margin: 0;
+  }
+
   #codex-capability-dashboard .card {
     border-radius: 0;
-    border-color: var(--olaf-line);
+    border-color: var(--olaf-gold-line);
     background: var(--olaf-surface);
-    box-shadow: 0 1rem 2.8rem color-mix(in srgb, var(--olaf-deep-navy) 8%, transparent);
+    box-shadow: 0 1rem 2.8rem color-mix(in srgb, var(--olaf-deep-navy) 7%, transparent);
   }
 
   #codex-capability-dashboard .btn,
@@ -1091,9 +1258,31 @@ html&gt;body{padding:0}&lt;/style&gt;
     outline-color: var(--olaf-gold);
   }
 
+  #codex-capability-dashboard .cap-control-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 1px solid var(--olaf-gold-line);
+    background: var(--olaf-surface);
+    box-shadow: 0 0.8rem 2rem color-mix(in srgb, var(--olaf-deep-navy) 5%, transparent);
+  }
+
+  #codex-capability-dashboard .cap-control-panel .form-label {
+    min-width: 0;
+  }
+
+  #codex-capability-dashboard .cap-control-panel .form-select,
+  #codex-capability-dashboard .cap-prompt {
+    border-color: var(--olaf-gold);
+  }
+
   #codex-capability-dashboard .cap-overview {
     display: grid;
     gap: 0.5rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--olaf-gold-line);
+    background: var(--olaf-gold-soft);
   }
 
   #codex-capability-dashboard .cap-overview-labels,
@@ -1150,16 +1339,39 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   #codex-capability-dashboard .cap-action-block ul {
     display: grid;
-    gap: 0.35rem;
-    padding-inline-start: 1.2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    counter-reset: capability-action;
+    list-style: none;
+  }
+
+  #codex-capability-dashboard .cap-action-block li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.65rem;
+    align-content: start;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--olaf-gold-line);
+    background: var(--olaf-gold-soft);
+    counter-increment: capability-action;
+  }
+
+  #codex-capability-dashboard .cap-action-block li::before {
+    content: &quot;0&quot; counter(capability-action);
+    color: var(--olaf-gold);
+    font-family: Georgia, &quot;Times New Roman&quot;, serif;
+    font-weight: 500;
   }
 
   #codex-capability-dashboard .cap-boundary {
     display: flex;
     gap: 0.65rem;
     align-items: flex-start;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border);
+    padding: 1rem;
+    border: 1px solid var(--olaf-gold-line);
+    background: color-mix(in srgb, var(--olaf-surface) 82%, var(--olaf-gold-soft));
   }
 
   #codex-capability-dashboard .cap-boundary svg {
@@ -1170,20 +1382,94 @@ html&gt;body{padding:0}&lt;/style&gt;
   #codex-capability-dashboard .cap-category-section {
     display: grid;
     gap: 0.75rem;
+    padding-top: 0.25rem;
+  }
+
+  #codex-capability-dashboard #cap-tiles,
+  #codex-capability-dashboard #practice-tiles {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  #codex-capability-dashboard .cap-gold-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-height: 7rem;
+    padding: 1rem;
+    overflow: hidden;
+    text-align: left;
+    border: 1px solid var(--olaf-gold);
+    color: var(--foreground);
+    background:
+      linear-gradient(90deg, var(--olaf-gold), transparent 48%) 0 0 / 100% 1px no-repeat,
+      var(--olaf-surface);
+    box-shadow: 0 0.8rem 2rem color-mix(in srgb, var(--olaf-deep-navy) 5%, transparent);
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  }
+
+  #codex-capability-dashboard .cap-gold-tile:hover {
+    transform: translateY(-2px);
+    background-color: var(--olaf-gold-soft);
+  }
+
+  #codex-capability-dashboard .cap-gold-tile[aria-pressed=&quot;true&quot;] {
+    border-color: var(--olaf-gold);
+    color: #f7f2ea;
+    background:
+      linear-gradient(90deg, rgba(200, 164, 93, 0.9), transparent 52%) 0 0 / 100% 1px no-repeat,
+      linear-gradient(150deg, #0d0d0f 0%, #102235 62%, #17324d 100%);
+  }
+
+  #codex-capability-dashboard .cap-tile-number,
+  #codex-capability-dashboard .cap-tile-eyebrow {
+    color: var(--olaf-gold);
+    font-weight: 500;
+  }
+
+  #codex-capability-dashboard .cap-tile-number {
+    font-family: Georgia, &quot;Times New Roman&quot;, serif;
+  }
+
+  #codex-capability-dashboard .cap-tile-eyebrow {
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  #codex-capability-dashboard .cap-tile-title {
+    font-family: Georgia, &quot;Times New Roman&quot;, serif;
+    font-weight: 500;
+  }
+
+  #codex-capability-dashboard .cap-tile-meta {
+    color: var(--olaf-muted);
+  }
+
+  #codex-capability-dashboard .cap-gold-tile[aria-pressed=&quot;true&quot;] .cap-tile-meta {
+    color: rgba(247, 242, 234, 0.7);
   }
 
   #codex-capability-dashboard .cap-practice-section {
-    display: grid;
-    gap: 1rem;
-    margin-top: 0.75rem;
-    padding-top: 1.5rem;
+    margin-top: 0;
+    padding-top: 0;
     border-top: 1px solid var(--olaf-gold-line);
   }
 
   #codex-capability-dashboard .cap-practice-intro {
+    position: relative;
     display: grid;
-    max-width: 52rem;
+    max-width: none;
     gap: 0.55rem;
+    overflow: hidden;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid rgba(200, 164, 93, 0.44);
+    color: #f7f2ea;
+    background:
+      linear-gradient(90deg, rgba(200, 164, 93, 0.68), transparent 34%) 0 0 / 100% 1px no-repeat,
+      radial-gradient(circle at 86% 12%, rgba(200, 164, 93, 0.16), transparent 14rem),
+      linear-gradient(150deg, #0d0d0f 0%, #102235 58%, #17324d 100%);
   }
 
   #codex-capability-dashboard .cap-practice-intro h2,
@@ -1192,6 +1478,16 @@ html&gt;body{padding:0}&lt;/style&gt;
   #codex-capability-dashboard .cap-practice-detail p,
   #codex-capability-dashboard .cap-rubric-grid {
     margin: 0;
+  }
+
+  #codex-capability-dashboard .cap-practice-intro h2,
+  #codex-capability-dashboard .cap-practice-intro p {
+    color: #f7f2ea;
+  }
+
+  #codex-capability-dashboard .cap-practice-intro p {
+    max-width: 52rem;
+    color: rgba(247, 242, 234, 0.74);
   }
 
   #codex-capability-dashboard .cap-editorial-kicker {
@@ -1216,6 +1512,13 @@ html&gt;body{padding:0}&lt;/style&gt;
     flex-wrap: wrap;
   }
 
+  #codex-capability-dashboard .cap-practice-meta {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--olaf-gold-line);
+    border-left: 3px solid var(--olaf-gold);
+    background: var(--olaf-gold-soft);
+  }
+
   #codex-capability-dashboard .cap-practice-detail {
     display: grid;
     gap: 0.9rem;
@@ -1224,15 +1527,17 @@ html&gt;body{padding:0}&lt;/style&gt;
   #codex-capability-dashboard .cap-rubric-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1rem;
+    gap: 0.75rem;
   }
 
   #codex-capability-dashboard .cap-rubric-grid &gt; div {
     display: grid;
     align-content: start;
     gap: 0.35rem;
-    padding: 0.8rem 0;
-    border-top: 1px solid var(--olaf-line);
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--olaf-gold-line);
+    background: var(--olaf-gold-soft);
   }
 
   #codex-capability-dashboard .cap-rubric-grid dt {
@@ -1250,7 +1555,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     min-height: 12rem;
     resize: vertical;
     color: var(--foreground);
-    background: color-mix(in srgb, var(--olaf-surface) 72%, transparent);
+    background: color-mix(in srgb, var(--olaf-surface) 88%, var(--olaf-gold-soft));
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
@@ -1335,7 +1640,18 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
   }
 
-  @media (max-width: 540px) {
+  @media (max-width: 820px) {
+    #codex-capability-dashboard .cap-editorial-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    #codex-capability-dashboard .cap-control-panel,
+    #codex-capability-dashboard .cap-action-block ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     #codex-capability-dashboard .cap-detail-layout {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -1349,6 +1665,24 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
   }
 
+  @media (max-width: 480px) {
+    #codex-capability-dashboard .cap-hero-metrics {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #codex-capability-dashboard .cap-hero-metrics &gt; div {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: baseline;
+      min-height: 0;
+      padding: 0.75rem 1rem;
+    }
+
+    #codex-capability-dashboard .cap-hero-metrics dd {
+      margin: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     #codex-capability-dashboard .cap-progress-track span,
     #codex-capability-dashboard .cap-orbit-marker {
@@ -1359,6 +1693,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     #codex-capability-dashboard .cap-detail-content.is-changing,
     #codex-capability-dashboard .cap-practice-detail.is-changing {
       animation: none;
+    }
+
+    #codex-capability-dashboard .cap-gold-tile {
+      transition: none;
     }
   }
 &lt;/style&gt;
@@ -2598,8 +2936,21 @@ Definiere klare Schwellen für OK, Beobachten und Handlungsbedarf. Die Automatio
       category.items.forEach((item) =&gt; {
         const button = document.createElement(&quot;button&quot;);
         button.type = &quot;button&quot;;
-        button.className = &quot;btn viz-tile&quot;;
-        button.textContent = item.title;
+        button.className = &quot;btn viz-tile cap-gold-tile&quot;;
+
+        const number = document.createElement(&quot;span&quot;);
+        number.className = &quot;cap-tile-number&quot;;
+        number.textContent = String(item.number).padStart(2, &quot;0&quot;);
+
+        const tileTitle = document.createElement(&quot;span&quot;);
+        tileTitle.className = &quot;cap-tile-title&quot;;
+        tileTitle.textContent = item.title;
+
+        const meta = document.createElement(&quot;span&quot;);
+        meta.className = &quot;text-small cap-tile-meta&quot;;
+        meta.textContent = item.status;
+
+        button.append(number, tileTitle, meta);
         button.setAttribute(&quot;aria-label&quot;, `${item.title}, ${item.status}`);
         button.setAttribute(&quot;aria-pressed&quot;, String(item.id === activeItemId));
         button.addEventListener(&quot;click&quot;, () =&gt; {
@@ -2649,8 +3000,21 @@ Definiere klare Schwellen für OK, Beobachten und Handlungsbedarf. Die Automatio
       filteredExamples.forEach((example) =&gt; {
         const button = document.createElement(&quot;button&quot;);
         button.type = &quot;button&quot;;
-        button.className = &quot;btn viz-tile&quot;;
-        button.textContent = example.title;
+        button.className = &quot;btn viz-tile cap-gold-tile&quot;;
+
+        const eyebrow = document.createElement(&quot;span&quot;);
+        eyebrow.className = &quot;text-small cap-tile-eyebrow&quot;;
+        eyebrow.textContent = depthLabels[example.depth];
+
+        const tileTitle = document.createElement(&quot;span&quot;);
+        tileTitle.className = &quot;cap-tile-title&quot;;
+        tileTitle.textContent = example.title;
+
+        const meta = document.createElement(&quot;span&quot;);
+        meta.className = &quot;text-small cap-tile-meta&quot;;
+        meta.textContent = getPracticeAreaLabel(example.area);
+
+        button.append(eyebrow, tileTitle, meta);
         button.setAttribute(
           &quot;aria-label&quot;,
           `${example.title}, ${depthLabels[example.depth]}, ${getPracticeAreaLabel(example.area)}`
