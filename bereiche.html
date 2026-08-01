@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Acht persönliche Anwendungsbereiche mit konkreten Codex-Beispielen und Sofort-Prompts.">
+  <meta name="theme-color" content="#102235">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self'">
+  <title>Anwendungsbereiche – Olafs Codex-Navigator</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="areas">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="index.html" aria-label="Olafs Codex-Navigator – Startseite">
+        <span class="brand__mark" aria-hidden="true">OC</span>
+        <span class="brand__text"><strong>Olafs Codex-Navigator</strong><small>Fähigkeiten &amp; Praxis</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <a href="index.html">Start</a>
+        <a href="faehigkeiten.html">Fähigkeiten</a>
+        <a href="praxis.html">Praxisaufträge</a>
+        <a href="bereiche.html" aria-current="page">Anwendungsbereiche</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary>Menü</summary>
+        <nav class="mobile-menu__panel" aria-label="Mobile Hauptnavigation">
+          <a href="index.html">Start</a>
+          <a href="faehigkeiten.html">Fähigkeiten</a>
+          <a href="praxis.html">Praxisaufträge</a>
+          <a href="bereiche.html" aria-current="page">Anwendungsbereiche</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+    <section class="page-hero page-hero--compact">
+      <div class="shell page-hero__grid">
+        <div>
+          <p class="eyebrow">03 · Anwendungsbereiche</p>
+          <h1>Deine Themen als klare Arbeitsräume</h1>
+          <p class="hero-lead">Jeder Bereich bündelt drei sofort verständliche Einstiege: schnell klären, gezielt ausarbeiten und vollständig bis zur Abnahme begleiten.</p>
+        </div>
+        <aside class="hero-aside" aria-label="Orientierung">
+          <p class="hero-aside__label">Thematischer Einstieg</p>
+          <p>Öffne ein Beispiel direkt im Praxis-Aggregator. Die gewählte Rubrik und der konkrete Auftrag werden automatisch übernommen.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">Übersicht</p><h2><span data-count="areas">8</span> Bereiche, <span data-count="examples">24</span> Beispiele</h2></div>
+          <p>Die Rubriken verbinden bekannte Projekte mit passenden Fähigkeiten. Alle Aufgaben sind öffentlich sicher formuliert und nennen ausdrücklich, wann deine Freigabe erforderlich bleibt.</p>
+        </div>
+        <div class="area-grid" id="area-grid"></div>
+        <div class="notice spaced-top">
+          <span class="notice__mark" aria-hidden="true">◇</span>
+          <p><strong>Bewusst konkret:</strong> Die Bereiche zeigen nicht nur, was theoretisch möglich ist, sondern geben dir überprüfbare Arbeitsaufträge mit Ergebnis, Kontext und Abnahmegrenze.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="shell app-footer__inner">
+      <p>Die Beispiele enthalten keine privaten Links, Dokumente, Zugangsdaten oder persönlichen Medien.</p>
+      <a href="komplettansicht.html">Bisherige Komplettansicht</a>
+    </div>
+  </footer>
+  <noscript><p class="noscript">Für die dynamische Bereichsübersicht wird JavaScript benötigt.</p></noscript>
+</body>
+</html>
